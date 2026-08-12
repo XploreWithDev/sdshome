@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SDS · Where Visionary Brands Begin</title>
+
+  <!-- Google Fonts: DM Sans + Playfair Display, Inter, Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          backgroundImage: {
+            'hero': "url('https://i.postimg.cc/SKJ3Hyzx/image.png')",
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    /* ----- global reset & base ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ----- hero specific (glass, zoom) ----- */
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .hero-zoom {
+      background-size: 115% auto;
+      background-position: 50% 50%;
+    }
+    @media (min-width: 640px) {
+      .hero-zoom { background-size: 110% auto; }
+    }
+    @media (min-width: 1024px) {
+      .hero-zoom { background-size: 108% auto; }
+    }
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .logo-big img {
+      height: 3.5rem;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+    @media (min-width: 640px) {
+      .logo-big img { height: 4.5rem; }
+    }
+
+    /* ----- marquee (from existing) ----- */
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      background: #0a0a0a;
+      color: #ffffff;
+      padding: 25px 0;
+      width: 100%;
+      border-bottom: 2px solid #1f1f1f;
+      flex-shrink: 0;
+      z-index: 10;
+      position: relative;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: scrollMarquee 30s linear infinite;
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding-left: 20px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    @keyframes scrollMarquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track span { display: inline-block; padding-right: 60px; }
+
+    /* ----- video container ----- */
+    .video-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+      overflow: hidden;
+      position: relative;
+      min-height: 40vh;
+    }
+    .video-container video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: cover;
+      background: #000;
+    }
+
+    /* ----- horizontal section ----- */
+    #horizontal-section {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #000;
+      height: 100vh;
+    }
+    .horizontal-track {
+      display: flex;
+      flex-wrap: nowrap;
+      will-change: transform;
+      height: 100%;
+      align-items: stretch;
+      width: max-content;
+    }
+    .logo-grid-wrapper {
+      flex-shrink: 0;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      height: 100%;
+    }
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: 1400px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-left: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      height: 140px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo-img {
+      max-width: 80%;
+      max-height: 70px;
+      object-fit: contain;
+      filter: grayscale(100%) brightness(200%);
+      transition: filter 0.2s;
+    }
+    .cards-wrapper {
+      flex-shrink: 0;
+      display: flex;
+      gap: 28px;
+      padding: 2rem 2.5rem 2rem 1.5rem;
+      align-items: center;
+      height: 100%;
+      min-height: 480px;
+      width: max-content;
+    }
+    .project-card {
+      border-radius: 32px;
+      overflow: hidden;
+      flex-shrink: 0;
+      width: 460px;
+      height: 100%;
+      min-height: 460px;
+      position: relative;
+      transition: transform 0.2s;
+    }
+    @media (min-width: 768px) { .project-card { width: 520px; } }
+    .card-gradient {
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 30%, transparent 100%);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* ----- SERVICES SECTION (discrete) ----- */
+    .services-root {
+      background: #f5f5f5;
+      color: #111;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      z-index: 2;
+    }
+    .services-root .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+    .services-root .font-sans-clean { font-family: 'Inter', sans-serif; }
+
+    .services-root header {
+      position: fixed;
+      top: 1.5rem;
+      left: 2rem;
+      z-index: 70;
+    }
+    .services-root .header-box {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .services-root .logo-icon {
+      width: 2.2rem;
+      height: 2.2rem;
+      background: #111;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.45rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .services-root .hamburger { color: #222; }
+
+    .services-root .hero-section {
+      height: 200px;
+      padding: 5rem 2rem 0 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .services-root .hero-section .line1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: #aaa;
+      letter-spacing: -0.02em;
+    }
+    .services-root .hero-section .line2 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #111;
+      margin-top: -0.2rem;
+    }
+    .services-root .hero-section .know-more {
+      display: inline-block;
+      margin-top: 1rem;
+      background: #111;
+      color: white;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+    .services-root .hero-section .know-more:hover { background: #333; }
+    .services-root .divider-line {
+      width: 100%;
+      height: 1px;
+      background: #d0d0d0;
+      margin-top: 1.2rem;
+    }
+
+    .services-root .services-pin-wrap {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 200px);
+      min-height: 480px;
+      overflow: hidden;
+      background: #f5f5f5;
+      touch-action: none;
+    }
+    .services-root .services-panel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 2rem;
+      will-change: transform, opacity;
+      pointer-events: none;
+      backface-visibility: hidden;
+    }
+    .services-root .services-panel.active { pointer-events: auto; }
+    .services-root .service-inner {
+      width: 100%;
+      max-width: 1280px;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 1.8rem;
+      align-items: center;
+      padding: 0.5rem 0;
+    }
+    .services-root .service-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-self: center;
+    }
+    .services-root .service-left .number {
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      color: #888;
+      margin-bottom: 0.25rem;
+    }
+    .services-root .service-left .title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #111;
+      margin-bottom: 0.5rem;
+    }
+    .services-root .service-left .desc {
+      font-size: clamp(0.8rem, 1.1vw, 1rem);
+      color: #444;
+      max-width: 280px;
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+    .services-root .service-left .included {
+      font-size: 0.7rem;
+      color: #666;
+      border-top: 1px solid #ddd;
+      padding-top: 0.6rem;
+      max-width: 280px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .services-root .service-left .included span {
+      display: inline-block;
+      background: #eee;
+      padding: 0.15rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.6rem;
+      color: #222;
+    }
+    .services-root .service-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      align-self: center;
+    }
+    .services-root .service-center .visual {
+      width: min(28vw, 320px);
+      height: min(28vw, 320px);
+      max-width: 320px;
+      max-height: 320px;
+      aspect-ratio: 1/1;
+      background: #e8e8e8;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+    .services-root .service-center .visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .services-root .service-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      text-align: right;
+      align-self: center;
+    }
+    .services-root .service-right .problem {
+      font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+      color: #333;
+      max-width: 220px;
+      line-height: 1.5;
+      font-weight: 400;
+      background: rgba(255,255,255,0.4);
+      padding: 0.8rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+    }
+
+    @media (max-width: 1024px) {
+      .services-root .service-inner { grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+      .services-root .service-center .visual { width: min(24vw, 260px); height: min(24vw, 260px); max-width: 260px; max-height: 260px; }
+      .services-root .service-left .title { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
+    }
+    @media (max-width: 768px) {
+      .services-root .service-inner { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 0.8rem; text-align: center; }
+      .services-root .service-left, .services-root .service-right { align-items: center; text-align: center; }
+      .services-root .service-left .desc, .services-root .service-left .included { max-width: 100%; }
+      .services-root .service-left .included { justify-content: center; }
+      .services-root .service-right .problem { max-width: 100%; text-align: center; }
+      .services-root .services-panel { padding: 0.5rem 1rem; align-items: center; }
+      .services-root header { top: 1rem; left: 1rem; }
+      .services-root .header-box { padding: 0.4rem 1rem; gap: 0.8rem; }
+      .services-root .hero-section { height: 160px; padding: 3.5rem 1rem 0 1rem; }
+      .services-root .services-pin-wrap { height: calc(100vh - 160px); min-height: 400px; }
+      .services-root .service-center .visual { width: min(50vw, 220px); height: min(50vw, 220px); max-width: 220px; max-height: 220px; }
+      .services-root .service-left .title { font-size: 1.6rem; }
+    }
+    @media (max-height: 700px) {
+      .services-root .hero-section { height: 140px; padding: 3rem 2rem 0 2rem; }
+      .services-root .hero-section .line1 { font-size: 1.5rem; }
+      .services-root .hero-section .line2 { font-size: 2rem; }
+      .services-root .hero-section .know-more { margin-top: 0.5rem; padding: 0.3rem 1.2rem; font-size: 0.7rem; }
+      .services-root .divider-line { margin-top: 0.6rem; }
+      .services-root .services-pin-wrap { height: calc(100vh - 140px); min-height: 360px; }
+      .services-root .service-center .visual { width: min(22vw, 200px); height: min(22vw, 200px); max-width: 200px; max-height: 200px; }
+      .services-root .service-left .title { font-size: clamp(1.2rem, 2.5vw, 1.8rem); }
+      .services-root .service-left .desc { font-size: 0.75rem; }
+      .services-root .service-left .included { font-size: 0.6rem; padding-top: 0.3rem; }
+      .services-root .service-left .included span { font-size: 0.55rem; padding: 0.1rem 0.5rem; }
+      .services-root .service-right .problem { font-size: 0.75rem; padding: 0.4rem 0.8rem; }
+      .services-root .service-inner { gap: 0.6rem; }
+    }
+    @media (max-height: 600px) {
+      .services-root .hero-section { height: 110px; padding: 2rem 2rem 0 2rem; }
+      .services-root .hero-section .line1 { font-size: 1.2rem; }
+      .services-root .hero-section .line2 { font-size: 1.6rem; }
+      .services-root .hero-section .know-more { margin-top: 0.3rem; padding: 0.2rem 1rem; font-size: 0.6rem; }
+      .services-root .divider-line { margin-top: 0.4rem; }
+      .services-root .services-pin-wrap { height: calc(100vh - 110px); min-height: 300px; }
+      .services-root .service-center .visual { width: min(20vw, 150px); height: min(20vw, 150px); max-width: 150px; max-height: 150px; }
+      .services-root .service-left .title { font-size: clamp(1rem, 2vw, 1.4rem); }
+      .services-root .service-left .desc { font-size: 0.65rem; }
+      .services-root .service-left .included { font-size: 0.5rem; padding-top: 0.2rem; }
+      .services-root .service-left .included span { font-size: 0.5rem; padding: 0.05rem 0.4rem; }
+      .services-root .service-right .problem { font-size: 0.65rem; padding: 0.3rem 0.6rem; }
+      .services-root .service-inner { gap: 0.4rem; }
+      .services-root .service-left .number { font-size: 0.7rem; }
+    }
+
+    @media (max-width: 1024px) { .marquee-track { font-size: 2.8rem; } .marquee-wrap { padding: 20px 0; } }
+    @media (max-width: 768px) { .marquee-track { font-size: 2rem; letter-spacing: 0.03em; } .marquee-wrap { padding: 16px 0; } }
+    @media (max-width: 480px) { .marquee-track { font-size: 1.3rem; letter-spacing: 0.02em; } .marquee-wrap { padding: 12px 0; } }
+    ::-webkit-scrollbar { display: none; }
+
+    /* ----- BLOG CARDS ----- */
+    .blog-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 16px;
+      transition: box-shadow 0.3s ease;
+    }
+    .blog-card .card-image-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      aspect-ratio: 4/3;
+      background: #e5e5e5;
+    }
+    .blog-card .card-image-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .blog-card:hover .card-image-wrap img { transform: scale(1.05); }
+    .blog-card .card-light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 5;
+      border-radius: 16px;
+      background: radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.07) 18%, rgba(255,255,255,0.025) 35%, transparent 60%);
+      will-change: opacity, background;
+    }
+    .blog-card:hover .card-light { opacity: 1; }
+    .blog-card .card-light::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.035);
+      pointer-events: none;
+    }
+    .blog-card .card-content { position: relative; z-index: 6; }
+    .blog-card .card-image-wrap .card-light { border-radius: 16px; }
+    .blog-card .card-content h2 { transition: color 0.3s ease; color: #000; }
+    .blog-card:hover .card-content h2 { color: #4b4b4b; }
+    .blog-card .card-content .tag { color: #000; }
+    @media (max-width: 640px) {
+      .blog-card .card-light {
+        background: radial-gradient(circle 140px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.05) 20%, transparent 55%);
+      }
+    }
+
+    /* ----- EXTRACTED CONTACT PAGE STYLES (ONLY LINES, NO BOXES) ----- */
+    .text-brand-blue { color: #235be8; }
+    .bg-brand-blue { background-color: #235be8; }
+    .border-brand-blue { border-color: #235be8; }
+    .bg-light-blue { background-color: #e2e8f6; }
+
+    /* FORM INPUTS — ONLY BOTTOM BORDER (line), NO BOX */
+    .form-input {
+      width: 100%;
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid #b3b3b3;
+      padding: 0.5rem 0;
+      font-size: 0.875rem;
+      color: #333;
+      transition: border-color 0.3s ease;
+      outline: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .form-input:focus {
+      border-bottom-color: #1a1a1a;
+      outline: none;
+      box-shadow: none;
+    }
+    .form-input::placeholder {
+      color: #4a4a4a;
+      font-weight: 400;
+    }
+
+    .navbar-fixed {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      transition: all 0.3s ease;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      padding: 0 2rem;
+    }
+    @media (min-width: 640px) {
+      .navbar-fixed { padding: 0 3rem; }
+    }
+    .navbar-fixed.scrolled {
+      box-shadow: 0 4px 32px rgba(0,0,0,0.04);
+      background: rgba(255, 255, 255, 0.96);
+    }
+    .nav-offset { padding-top: 88px; }
+
+    .nav-logo {
+      height: 48px;
+      width: auto;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      .nav-logo { height: 56px; }
+    }
+
+    .btn-connect {
+      transition: all 0.3s cubic-bezier(.22,1,.36,1);
+      background: transparent;
+      border: 1.5px solid #d0d0d0;
+      color: #111111;
+      padding: 0.75rem 1.5rem;
+      border-radius: 2rem;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    .btn-connect:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      background: rgba(0,0,0,0.02);
+    }
+    .btn-connect:active { transform: scale(0.97); }
+    .btn-connect svg {
+      width: 20px;
+      height: 20px;
+      stroke: #737373;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      transition: transform 0.3s ease;
+    }
+    .btn-connect:hover svg {
+      transform: translate(3px, -3px);
+    }
+
+    .hamburger-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+    }
+    .hamburger-icon:hover {
+      transform: scale(0.92);
+    }
+    .hamburger-icon span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #111;
+      border-radius: 10px;
+      transition: all 0.35s cubic-bezier(.22,1,.36,1);
+      transform-origin: center center;
+    }
+    .hamburger-icon.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger-icon.active span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    .hamburger-icon.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 88px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 88px);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transform: translateY(-100%);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(.22, 1, .36, 1);
+      pointer-events: none;
+    }
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: all;
+    }
+    .mobile-menu a {
+      font-size: 2rem;
+      font-weight: 500;
+      color: #111;
+      text-decoration: none;
+      padding: 0.75rem 0;
+      transition: all 0.3s ease;
+      letter-spacing: -0.02em;
+    }
+    .mobile-menu a:hover {
+      opacity: 0.5;
+      transform: translateX(8px);
+    }
+    .mobile-menu .divider {
+      width: 40px;
+      height: 1px;
+      background: #111;
+      margin: 1rem 0;
+      opacity: 0.2;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(0,0,0,0.04); }
+      70% { box-shadow: 0 0 0 16px rgba(0,0,0,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+    }
+    .micro-float { animation: float 4s ease-in-out infinite; }
+    .micro-pulse { animation: pulseGlow 3s ease-out infinite; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- EXTRACTED NAVBAR (fixed, glass, with mobile menu)            -->
+<!-- ============================================================ -->
+<header class="navbar-fixed" id="navbar">
+    <nav class="w-full flex justify-between items-center">
+        <div class="flex items-center">
+            <a href="/" class="micro-float">
+                <img src="https://i.postimg.cc/W4pVY18m/sds-website-logo-01.png" alt="SDS Logo" class="nav-logo">
+            </a>
+        </div>
+        <div class="flex items-center space-x-6 md:space-x-8">
+            <button class="btn-connect micro-pulse">
+                <span>LET'S CONNECT</span>
+                <svg viewBox="0 0 24 24">
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+            </button>
+            <button class="hamburger-icon" id="hamburgerBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#">Work</a>
+    <div class="divider"></div>
+    <a href="#">Services</a>
+    <div class="divider"></div>
+    <a href="#">About</a>
+    <div class="divider"></div>
+    <a href="#">Contact</a>
+    <div class="divider"></div>
+    <a href="#" style="font-size:1.2rem; opacity:0.6;">Studio · Since 2022</a>
+</div>
+
+<!-- ============================================================ -->
+<!-- PAGE CONTENT (wrapped in .nav-offset to clear fixed navbar)  -->
+<!-- ============================================================ -->
+<div class="nav-offset">
+
+  <!-- ===== NEW HERO SECTION (with sticky nav) ===== -->
+  <main class="relative min-h-screen bg-cover bg-center bg-no-repeat flex flex-col hero-zoom bg-hero">
+    <div class="absolute inset-0 bg-black/20 z-0"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 flex-1 flex items-center px-4 sm:px-12 md:px-24 pb-20 pt-4">
+      <div class="max-w-7xl mx-auto w-full">
+        <div class="max-w-2xl w-full pt-8 md:pt-12 lg:pt-16">
+          <h1 class="text-6xl md:text-8xl lg:text-[7rem] leading-[1.05] font-light mb-8 text-white drop-shadow-sm">
+            Where <br />
+            Visionary <br />
+            <span class="font-serif italic font-medium">Brands Begin.</span>
+          </h1>
+          <p class="text-sm md:text-base tracking-[0.2em] uppercase text-gray-200 mb-4 font-semibold drop-shadow-sm">
+            Clear. Creative. Communication.
+          </p>
+          <p class="text-base md:text-lg text-gray-100 mb-12 max-w-sm drop-shadow-sm leading-relaxed">
+            A creative branding studio for businesses that are ready to grow.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-6">
+            <a class="inline-flex items-center justify-center bg-white text-black px-8 py-4 rounded-full font-medium hover:bg-gray-100 transition-colors duration-300 group" href="#">
+              Book a Free Brand Audit Call
+              <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+            </a>
+            <a class="inline-flex items-center justify-center border border-white/50 text-white px-8 py-4 rounded-full font-medium hover:bg-white/10 hover:border-white transition-all duration-300 group backdrop-blur-sm bg-black/10" href="#">
+              See Our Work
+              <svg class="w-5 h-5 ml-2 transform group-hover:translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ===== VIDEO ===== -->
+  <div class="video-container" style="height: 100vh;">
+    <video id="myVideo" autoplay loop muted playsinline>
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-essential-oil-dropping-into-a-glass-bottle-41586-large.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- ===== HORIZONTAL SCROLL ===== -->
+  <section id="horizontal-section" class="relative w-full overflow-hidden" style="height: 100vh;">
+    <div class="horizontal-track absolute top-0 left-0 h-full flex items-stretch" style="width: max-content;">
+
+      <!-- LOGO GRID -->
+      <div class="logo-grid-wrapper h-full flex items-center">
+        <div class="logo-grid">
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY9QRbg6cLb62wCrewjYqGLF2sFPs7KP4gnRBt82MNvDENUspxKMZ093TssPilRwxxyv3SQaERBNLQAYiEyzslc0R6E_OGd3OxnZCLtbBcf8O8Bo1j2lN3TbJ69tcUVf9Zdr_GSkj1JfNpoGq2XxdEbwQ1Fg1og-nv9zakthoKnZWg_uuZdR8qLyflyvlIkkE0QxlTFQ1wE6gg3j_FNpz2v_25i45sPdHvep9Ox-vhF4Rp_RAtfh1n" alt="Skild AI" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXEvUUBeELQe-SCBzW_aDTxzZKHRqyzdPtOabrS0LNakdHcyHjCyKK44H7x_mn4YVxbszxPt_80baDHo_Fa14-eVrZuPQyrizQGt_ZKlVV7mn6KL45gnUYyjJvMZ1Ng_2wfcOK9bc_CrAfWGlJCjXGBy4Xd4M0QNXadDQjpJdN4J6kCZGGEN_mfR-GP7gcLPFe16uanE-NsXfckUge-K2vl5HapGVEMBOJP2k6fcBywMKcjjR14B8J" alt="Reliance Nippon" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEB_SdUfy6EM_uwMhstJ0ZRuQaorIY5JBCmVlKtEBLbWJ3WcFK5Y_bwb2JkN-px2vffF5cFWe80ZyJt5UnKmp-UddKv_OGpVQqJm8s8mdUZt-aVDkmtNCrj2jWqIDQd4aJaHWYt8dVfTOAIE79vUJRZo2xgMJqN3DYVWi1kkgtGj7Yix04NzPBL4KyvRv4wYMfmFK4UrOc8oJ1MsQF1oOricUgcjPJ3m_KDwQz7g7YLYxhgSPDgOOj" alt="Manipal Cigna" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8lJP1_DbW_-6_10-xYa_rXtHBfsLKLC1Rhrh7dSiaNaCimMXI1Um9JyG1MD7Ka_KoWtvB158bMhGRSzLJc5OyJNK5HAmFO_x-Jj8iHy1ebdUYC6cFscOfwag95MUOoY6khDKvOEp9243qo331Xd4V2VpO2qYaRROqAa7zeYxErHoQ4_DRphzUgXl0vVNpuICJOXTP6mvXZK3iko_6IdayXjB8Hb2YUdfSlDBf1EMyhIUMKSYpa4JK" alt="Alt+ Beauty" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_WGX5H0d-crC5gnoTlJx5R9m33rOIN7KWDANiDYOPfEwtKtqLwIZ71AR9U1LtGSEdVg1zyHa8NNup1S5aF5uUbtSUxfoqy3j8qZjEWo48yJ-UN6HElN641RpK37pXAPotEvwQtqFEP3qSgAktMEnvYiGYt8q_B-KFgV99cVKHghKdta8fGDNbjA0MExCWNvmIU9B-XPspzXtfxdsZ_4cDnDpo13tk1Bi9AJ_4DdGZ7qsvIcKztG6d" alt="Progenesis" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH-5anEnH6Ao8Ac4KSJyb7_7-swUlYxIPuAHld74NLJUCc4ymeiLhXedu3mbWZ5gKGplZt6cu-NVg0wIbHtUfX51DONvIwGw-nYXxwJAGc1jieA0GHYoTLB2QIYv7Lco38LRUqEf3fgUjQcexBwk49SpKSS2g_0CRWA63XeCPSMt7CSyXujvPZk5Ca48VnfnnwTnCZhwx_kVjtSRHtsKtLr0n8R9y2tb0rG-bIfJnlKcP6Tjw02EoD" alt="Adani" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5npJcdg0jxkaApQnHxo8U61Nz6chlbSHz-KtoMiQIeane-g1mmOuoNm3pUC76Z7h7Kj34f9HWOVz2PNpeR36wn2kAWhh992X5-VVtn-qzGI5bspZJMI6CcorOSwuBG7xEdXejrz-AKkuOSjAHQDN9FFQGUjJJcMKADXtSbdqWzG2aWF6EexMaa7C-UNPqIEcmh_7UQ5rllirp_HkShChD9O5RpL3TzGbNpYf5EiAWV9iaJtZagQ_t" alt="PhonePe" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR1nFtCZCxEHUEFJOGR4bGvO00Og-axE9DH_azk8TN6mhofT1-sQF2dpCE3pG9axV2O--y7NNH7rv4e5no4TciFxr4dU2S-XmspORruYuzQ7SeuY08Eqy364NurIAYkJkPh-s5myZTDDbGEuEiTGdmhnlLsoBofY-Iog3MU16Bdhgd_G5au36e59Bdx_OnQb8wuzudvtpjfzyiwudeixlQ_9XnwzP0UOcI-5inAsNgjRshRAkuHO48" alt="IndusInd" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGsQZla69YvdbS4Olqs1zgl12t3Q_r7hHikMTtL8-v89vPrO1IKWDuNwDYUd6KKyLMgsa-6ZD4Lxm2gOrHCG0-IZTlxPx_5IUj4UYF77tuHM8i4yEMw_ZaiJbXR6_3zZurWtMJ2Eh8ihujORNRLtxtcGiQKxYxSpupZHfLpGeiNykPB1gcUiPLduLer2JjgSs2Q1UhGhhSO1fh4pcWWpX1SkWDd-aDPYWy8Vb8ibePWe9W86A-kQnz" alt="Landmark" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGaXxC4qvAXbOcsRGhk3QrkJ2pk8ms7byeBUnmHwUzLOArWDYzb3Fj2A76HaSuhq2JYyLdlulHIKdsR_XBFpBic_Se0LcAXx-eYsFHhdVDIJJcX9d6mVJJvlrQuwNjTImYV3NZaIaeqe6Gahn4QQAibGB2bB2Eyu09R_RVXXYUG2ll6__EZ5uOLBMwWR__Tw-W2LXHBOfFGGMqT8dvg1FYVU0WpqEwfJTL02gwOTbZnaqaGAPev3Ts" alt="Protean" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAARLlccOpcUq6LuoOk0vM4wSXHqWz7TvfhdSkvmW5Qe7tH2HpmYb-mD3S0wDv3IF6wikGSgGCa_ZrUqSHJ8F2zmGcK4kwbHyYMsn6fibmYowUG7q1hJo8YWnjp8-S9YkCfZ61UqSobscYnwzqCRymjJ6hDKCyHsQXlgZ71vlKlXXAgtqO58crbGjb3ei8v9JXDMl6JJ3wNPur2J6jDJLxGT-k5Ki2apq-6TYUHZ6hin20bB8Z6hwon" alt="Alloid" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG9dQOk4JyP3GxNI7AWkmS_E9b75bCECw0ipcEqtV7HxTUTV1Y0PVkBZZfoYJbMcTgmmZR208goJK7EKrb4zci5ZnsQ1PfGL2XCNux5FHsyJc7YFHvpevI-HuIK9o9Y57Gdd7ck1WdGMYioR-V0qAfR8x42xy2O6vN-U23OdBM_tjZVteOvrAVaURL3hVty37MRHEGirp-Wm7OTi8NqQDKZ7H9fcTgwDjTvl2MO6KvdjR2SUbPwlQN" alt="Housing.com" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZSRcgqZ1jTiVzK9OqK-5iB3l8zuI9ouNiYaKBdK5u7eULUEXykNPAHgu7nCNqtXWhkwTVwboBHhU0hPi_02tPZX7Q4-BIx0iFU3knqfobp7fsh7GiinEwWxrRvJly5g98YNhT13GVbo68M954AvK5V9qD8Q1EJKNH5gtT8GzXE3DeMLV3u5a0VEda7kKfdsOAmo-5JfUm-1Z0h77cAwXCHqhNqSezkearCIXc-LVlxSvS-K_UCRZv" alt="Benne & Brew" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVoSxMcTMqJw1Pwm-MHHtQDz79ZmcQGaqnBf1WnR2UZ92f7d5JA7De2lGXv-mQA9WrA7xZzo9olKqk21jLg_JONfKf5yMVO5ko87IuVxHdex-5EO36eE7Fp2jghpA49eA6Bafj5N967eco56V3ClXRvHDrlt7exFXouYfyQRfmIj33qaN6EyjABO9_igcArzx6gW5kJUPiO660Sz8dOzd0MP_7zw3lzPvrN1-Oklb6AikxAYBSQ495" alt="Metaroll" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlhvbDht16MWFlqKWqdoilcXS5ezWPXWs7-LkkNPtVrQxcpEHOJcCozfdcrJssiFFkUYmrkj2orNbBu6B8uYNoM5SNydG_pqIBEORUdDbs97Za3QTylFrjMsbXfAz1AuUjoRn3a0txkSOKXppcRBe-t69E-296gKx7MKBbufdNvV7qtMgxQnUki9PNavMC6J4KOxFl5D8WWLFBj1GYlMqj1vd-3NiEmmykEafk0Bi_V1YrQcF_9M14" alt="Studio Odd & Even" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY9QRbg6cLb62wCrewjYqGLF2sFPs7KP4gnRBt82MNvDENUspxKMZ093TssPilRwxxyv3SQaERBNLQAYiEyzslc0R6E_OGd3OxnZCLtbBcf8O8Bo1j2lN3TbJ69tcUVf9Zdr_GSkj1JfNpoGq2XxdEbwQ1Fg1og-nv9zakthoKnZWg_uuZdR8qLyflyvlIkkE0QxlTFQ1wE6gg3j_FNpz2v_25i45sPdHvep9Ox-vhF4Rp_RAtfh1n" alt="Skild AI" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXEvUUBeELQe-SCBzW_aDTxzZKHRqyzdPtOabrS0LNakdHcyHjCyKK44H7x_mn4YVxbszxPt_80baDHo_Fa14-eVrZuPQyrizQGt_ZKlVV7mn6KL45gnUYyjJvMZ1Ng_2wfcOK9bc_CrAfWGlJCjXGBy4Xd4M0QNXadDQjpJdN4J6kCZGGEN_mfR-GP7gcLPFe16uanE-NsXfckUge-K2vl5HapGVEMBOJP2k6fcBywMKcjjR14B8J" alt="Reliance Nippon" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEB_SdUfy6EM_uwMhstJ0ZRuQaorIY5JBCmVlKtEBLbWJ3WcFK5Y_bwb2JkN-px2vffF5cFWe80ZyJt5UnKmp-UddKv_OGpVQqJm8s8mdUZt-aVDkmtNCrj2jWqIDQd4aJaHWYt8dVfTOAIE79vUJRZo2xgMJqN3DYVWi1kkgtGj7Yix04NzPBL4KyvRv4wYMfmFK4UrOc8oJ1MsQF1oOricUgcjPJ3m_KDwQz7g7YLYxhgSPDgOOj" alt="Manipal Cigna" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8lJP1_DbW_-6_10-xYa_rXtHBfsLKLC1Rhrh7dSiaNaCimMXI1Um9JyG1MD7Ka_KoWtvB158bMhGRSzLJc5OyJNK5HAmFO_x-Jj8iHy1ebdUYC6cFscOfwag95MUOoY6khDKvOEp9243qo331Xd4V2VpO2qYaRROqAa7zeYxErHoQ4_DRphzUgXl0vVNpuICJOXTP6mvXZK3iko_6IdayXjB8Hb2YUdfSlDBf1EMyhIUMKSYpa4JK" alt="Alt+ Beauty" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_WGX5H0d-crC5gnoTlJx5R9m33rOIN7KWDANiDYOPfEwtKtqLwIZ71AR9U1LtGSEdVg1zyHa8NNup1S5aF5uUbtSUxfoqy3j8qZjEWo48yJ-UN6HElN641RpK37pXAPotEvwQtqFEP3qSgAktMEnvYiGYt8q_B-KFgV99cVKHghKdta8fGDNbjA0MExCWNvmIU9B-XPspzXtfxdsZ_4cDnDpo13tk1Bi9AJ_4DdGZ7qsvIcKztG6d" alt="Progenesis" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH-5anEnH6Ao8Ac4KSJyb7_7-swUlYxIPuAHld74NLJUCc4ymeiLhXedu3mbWZ5gKGplZt6cu-NVg0wIbHtUfX51DONvIwGw-nYXxwJAGc1jieA0GHYoTLB2QIYv7Lco38LRUqEf3fgUjQcexBwk49SpKSS2g_0CRWA63XeCPSMt7CSyXujvPZk5Ca48VnfnnwTnCZhwx_kVjtSRHtsKtLr0n8R9y2tb0rG-bIfJnlKcP6Tjw02EoD" alt="Adani" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5npJcdg0jxkaApQnHxo8U61Nz6chlbSHz-KtoMiQIeane-g1mmOuoNm3pUC76Z7h7Kj34f9HWOVz2PNpeR36wn2kAWhh992X5-VVtn-qzGI5bspZJMI6CcorOSwuBG7xEdXejrz-AKkuOSjAHQDN9FFQGUjJJcMKADXtSbdqWzG2aWF6EexMaa7C-UNPqIEcmh_7UQ5rllirp_HkShChD9O5RpL3TzGbNpYf5EiAWV9iaJtZagQ_t" alt="PhonePe" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR1nFtCZCxEHUEFJOGR4bGvO00Og-axE9DH_azk8TN6mhofT1-sQF2dpCE3pG9axV2O--y7NNH7rv4e5no4TciFxr4dU2S-XmspORruYuzQ7SeuY08Eqy364NurIAYkJkPh-s5myZTDDbGEuEiTGdmhnlLsoBofY-Iog3MU16Bdhgd_G5au36e59Bdx_OnQb8wuzudvtpjfzyiwudeixlQ_9XnwzP0UOcI-5inAsNgjRshRAkuHO48" alt="IndusInd" /></div>
+          <div class="logo-container"><img class="logo-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGsQZla69YvdbS4Olqs1zgl12t3Q_r7hHikMTtL8-v89vPrO1IKWDuNwDYUd6KKyLMgsa-6ZD4Lxm2gOrHCG0-IZTlxPx_5IUj4UYF77tuHM8i4yEMw_ZaiJbXR6_3zZurWtMJ2Eh8ihujORNRLtxtcGiQKxYxSpupZHfLpGeiNykPB1gcUiPLduLer2JjgSs2Q1UhGhhSO1fh4pcWWpX1SkWDd-aDPYWy8Vb8ibePWe9W86A-kQnz" alt="Landmark" /></div>
+        </div>
+      </div>
+
+      <!-- PROJECT CARDS -->
+      <div class="cards-wrapper h-full flex items-center pl-6">
+        <div class="project-card bg-[#1a1a2e] snap-center group cursor-pointer">
+          <div class="absolute inset-0 bg-gradient-to-br from-blue-900/30 to-purple-900/30"></div>
+          <div class="absolute inset-0 flex items-center justify-center text-7xl font-bold text-white/5 select-none">QPo</div>
+          <div class="absolute inset-0 card-gradient"></div>
+          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2">
+            <h2 class="text-2xl font-medium tracking-tight">01 — QPo</h2>
+            <p class="text-white/80 text-sm leading-relaxed max-w-xs">IIT Madras-incubated shared mobility startup. SDS built its content strategy, video production, and complete platform presence.</p>
+            <div class="text-white/50 text-[10px] font-medium uppercase tracking-wider mt-1">Content Strategy · Video Production · Platform Branding</div>
+          </div>
+        </div>
+        <div class="project-card bg-[#1e2a1e] snap-center group cursor-pointer">
+          <div class="absolute inset-0 bg-gradient-to-br from-green-900/30 to-teal-900/30"></div>
+          <div class="absolute inset-0 flex items-center justify-center text-7xl font-bold text-white/5 select-none">Tikitoro</div>
+          <div class="absolute inset-0 card-gradient"></div>
+          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2">
+            <h2 class="text-2xl font-medium tracking-tight">02 — Tikitoro</h2>
+            <p class="text-white/80 text-sm leading-relaxed max-w-xs">A consumer brand featured on Shark Tank India. SDS built a complete brand presence across identity, content, and platform.</p>
+            <div class="text-white/50 text-[10px] font-medium uppercase tracking-wider mt-1">Brand Identity · Platform Branding</div>
+          </div>
+        </div>
+        <div class="project-card bg-[#1a1a2e] snap-center group cursor-pointer">
+          <div class="absolute inset-0 bg-gradient-to-br from-slate-700/30 to-blue-900/30"></div>
+          <div class="absolute inset-0 flex items-center justify-center text-7xl font-bold text-white/5 select-none">Welkinrim</div>
+          <div class="absolute inset-0 card-gradient"></div>
+          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2">
+            <h2 class="text-2xl font-medium tracking-tight">03 — Welkinrim Technologies</h2>
+            <p class="text-white/80 text-sm leading-relaxed max-w-xs">An IIT Madras-incubated technology company. SDS created its corporate brand film and visual identity.</p>
+            <div class="text-white/50 text-[10px] font-medium uppercase tracking-wider mt-1">Brand Identity · Corporate Brand Film</div>
+          </div>
+        </div>
+        <div class="project-card bg-[#2e1a0a] snap-center group cursor-pointer">
+          <div class="absolute inset-0 bg-gradient-to-br from-amber-900/30 to-yellow-900/30"></div>
+          <div class="absolute inset-0 flex items-center justify-center text-7xl font-bold text-white/5 select-none">VTT Gold</div>
+          <div class="absolute inset-0 card-gradient"></div>
+          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2">
+            <h2 class="text-2xl font-medium tracking-tight">04 — VTT Gold</h2>
+            <p class="text-white/80 text-sm leading-relaxed max-w-xs">A jewellery brand supported through branding, content creation, video production, and social media marketing.</p>
+            <div class="text-white/50 text-[10px] font-medium uppercase tracking-wider mt-1">Branding · Content · Video · Social Media</div>
+          </div>
+        </div>
+        <div class="w-8 flex-shrink-0"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <div class="services-root">
+    <header>
+      <div class="header-box">
+        <div class="logo-icon">The<br/>Design<br/>Trip</div>
+        <button class="hamburger focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero-section">
+      <div class="flex flex-wrap items-end justify-between">
+        <div>
+          <div class="line1">Our solutions go</div>
+          <div class="line2">beyond services</div>
+        </div>
+        <a href="#" class="know-more">Know more</a>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="services-pin-wrap" id="servicesPinWrap"></div>
+    <div class="after-services" id="afterServices"></div>
+  </div>
+
+  <!-- ===== BLOG ===== -->
+  <main class="max-w-[1600px] mx-auto px-12 pt-20 pb-20 bg-[#f7f7f7]">
+    <section class="flex flex-col md:flex-row md:justify-between md:items-end mb-20 gap-8">
+      <div>
+        <h1 class="text-5xl md:text-7xl text-gray-500 font-medium tracking-tight">
+          Notes from<br/>
+          <span class="font-serif-italic text-black">the studio</span>
+        </h1>
+      </div>
+      <div class="max-w-sm">
+        <p class="text-sm text-gray-600 leading-relaxed text-right md:text-left">
+          A detailed exploration of processes, diverse opinions, and insightful observations on design principles that truly work
+        </p>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <article class="blog-card group" data-card>
+        <div class="card-image-wrap">
+          <img alt="Prompting Is the New Superpower" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcBouc1chIvVv3g7nx1Qtcj56TLm0jVzwJXrq6ssUX4bx13izvcl4nnfV2G9VQ-gH099HWH4XXV-jISLpTigaOBnE9Lqio6v61-pcDkJM_ZnRJRYNEsXrzx3WQCCi7Fk4gtxqDxu8ACvELq7BD7PV4WGklRi_7hDLK7myw14qdn8pOBFpfub_3vHEW6SlGZO3zt4-CCyrDymYZqrUbFGMqbO_6HNMwXfD8S9MkTU5hJjNH_Y4lZptm"/>
+          <div class="card-light"></div>
+        </div>
+        <div class="card-content space-y-2 mt-4">
+          <span class="text-xs text-gray-500 font-medium">Design</span>
+          <h2 class="text-xl font-medium leading-snug group-hover:text-gray-600 transition-colors">Prompting Is the New Superpower, But Are We All...</h2>
+          <p class="text-xs text-gray-400">1 min read · 31 Dec 2025</p>
+        </div>
+      </article>
+      <article class="blog-card group" data-card>
+        <div class="card-image-wrap">
+          <img alt="How Your Brain Solves Problems" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8N7zXqTwxwUZKvBuW-CbmBwPpbJjs5FLmfdsNGM-tyxE8H3BthQemN-dVz7k7tf-xA2m6FxUNgROM2Hc8aVGMYwrtxDkuAtN5S8FzxGHbuoSf1m8QxwpVW210B5thvi0sVfNbraED6Mrlg3kid4FhUbzN80s0k2Py7v9dGgPrKpCnK5Na7PLacOzsS5TdZN7XuykphiXqINxkXu-KM2r576AU81b7rQdci9Wjg5ulV9eh_spGGe6f"/>
+          <div class="card-light"></div>
+        </div>
+        <div class="card-content space-y-2 mt-4">
+          <span class="text-xs text-gray-500 font-medium">AI</span>
+          <h2 class="text-xl font-medium leading-snug group-hover:text-gray-600 transition-colors">How Your Brain Solves Problems and Invents Cool...</h2>
+          <p class="text-xs text-gray-400">1 min read · 31 Dec 2025</p>
+        </div>
+      </article>
+      <article class="blog-card group" data-card>
+        <div class="card-image-wrap">
+          <img alt="The Shift from Human-Centered Design" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWrkQ8lItyjIQlrYrNDJbB1EADxLb8uSXapWwsqMurFB930sJ4QLRnbqP5ON-5KLyO1rbCSBG9D3pJ5Ai5HXzh1wYJQMEAoVZKWelt73fPJU44mvOYzT5v55zBsaRgtrz8Z-pUJDJSnrm3q5pwFNh2LP1LivAhqKfyyb_xLtI0dyTdO-0TS419kuhQ_vWn-47USWtZ-IqO-B4jKQmwxrsvK7ztRaMnd7I7gQzwxv3HhI0GwAYz_6D3"/>
+          <div class="card-light"></div>
+        </div>
+        <div class="card-content space-y-2 mt-4">
+          <span class="text-xs text-gray-500 font-medium">Tech</span>
+          <h2 class="text-xl font-medium leading-snug group-hover:text-gray-600 transition-colors">The Shift from Human-Centered Design to Humanity...</h2>
+          <p class="text-xs text-gray-400">1 min read · 31 Dec 2025</p>
+        </div>
+      </article>
+      <article class="blog-card group" data-card>
+        <div class="card-image-wrap">
+          <img alt="Virtual Reality even while you sleep" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLhOHAdIS_fE_oTDYAOey6KJVM2OqabSnB_7D_wx4zXFQWLpI4N6u8AIwcSliKOGkzLuZp-hIxI435dDcReLUZYYFio38h35CBCGmhU1DNhKtE9BxrnLAIWxOvYjndx4h9MZy9UOKAPW0baQ0f1E6I2SV5YOV7pSfnBf1X_6Yxeb-DYpBFFebHS1FS4zw76wxA1Yn1NZYeNdJgWpkAV0SvTrn7RaIvwif583AoyHNvH8KHxJPC70Di"/>
+          <div class="card-light"></div>
+        </div>
+        <div class="card-content space-y-2 mt-4">
+          <span class="text-xs text-gray-500 font-medium">Design</span>
+          <h2 class="text-xl font-medium leading-snug group-hover:text-gray-600 transition-colors">Get access to Virtual Reality even while you sleep</h2>
+          <p class="text-xs text-gray-400">1 min read · 31 Dec 2025</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- CONTACT / LET'S BUILD SECTION — ONLY LINES, NO BOXES        -->
+  <!-- ============================================================ -->
+  <div class="bg-[#f1f2f2] text-[#1a1a1a]">
+    <main class="flex flex-col lg:flex-row relative z-10 w-full max-w-[1600px] mx-auto">
+        
+      <!-- Left Column: Typography & Graphics -->
+      <section class="w-full lg:w-5/12 p-8 md:p-16 lg:p-20 relative flex flex-col justify-start pt-16 lg:pt-32 min-h-[50vh] lg:min-h-0">
+        <div class="relative z-10">
+          <div class="mb-16 inline-block">
+            <span class="text-sm font-medium tracking-wide uppercase text-black block mb-2">CONTACT</span>
+            <div class="flex items-center w-16">
+              <div class="h-[2px] bg-black flex-grow"></div>
+              <div class="w-1.5 h-1.5 rounded-full bg-brand-blue ml-[-1px]"></div>
+            </div>
+          </div>
+
+          <h1 class="text-[3.5rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.05] font-medium tracking-tight text-black">
+            Let's Build<br>
+            Something<br>
+            <span class="text-brand-blue font-semibold">remarkable.</span>
+          </h1>
+        </div>
+      </section>
+
+      <!-- Right Column: Form Area — ONLY BOTTOM BORDER LINES, NO BOXES -->
+      <section class="w-full lg:w-7/12 p-8 md:p-16 lg:p-24 lg:pl-12 flex flex-col justify-start pt-8 lg:pt-32 relative z-10">
+        <div class="max-w-[700px] w-full">
+          <h2 class="text-xl md:text-2xl font-medium text-black mb-8">WHAT DO YOU NEED?</h2>
+
+          <div class="flex flex-wrap gap-3 md:gap-4 mb-16">
+            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Brand Identity</button>
+            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Brand Story</button>
+            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Brand Strategy</button>
+            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Graphic Design</button>
+            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Video Production</button>
+            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Video Editing</button>
+            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Content Strategy</button>
+            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Growth Marketing</button>
+            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Something Else</button>
+          </div>
+
+          <form class="flex flex-col gap-10">
+            <div class="flex flex-col md:flex-row gap-8 md:gap-10">
+              <div class="w-full">
+                <input type="text" id="name" placeholder="Your Name" class="form-input">
+              </div>
+              <div class="w-full">
+                <input type="text" id="company" placeholder="Company / Brand" class="form-input">
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 md:gap-10">
+              <div class="w-full">
+                <input type="email" id="email" placeholder="Email Address" class="form-input">
+              </div>
+              <div class="w-full">
+                <input type="tel" id="phone" placeholder="Phone Number" class="form-input">
+              </div>
+            </div>
+
+            <div class="w-full mt-4">
+              <input type="text" id="project" placeholder="Tell Us About Your Project" class="form-input pb-4">
+            </div>
+
+            <div class="mt-8 flex flex-col gap-4">
+              <button type="button" class="w-full flex items-center justify-between border border-black rounded-full px-2 py-2 hover:bg-gray-100 transition-colors group">
+                <span class="pl-8 text-sm font-semibold tracking-widest uppercase text-black flex-grow text-center group-hover:translate-x-2 transition-transform">START A CONVERSATION</span>
+                <div class="w-10 h-10 rounded-full border border-black flex items-center justify-center flex-shrink-0 group-hover:bg-black transition-colors">
+                  <i class="ph ph-arrow-right text-lg text-black group-hover:text-white transition-colors"></i>
+                </div>
+              </button>
+              
+              <div class="flex items-center gap-2 mt-2 px-4">
+                <div class="w-4 h-4 rounded-full border border-gray-500 bg-transparent flex-shrink-0"></div>
+                <span class="text-sm text-gray-600 italic">we usually reply within 24 hours.</span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</div> <!-- /nav-offset -->
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT – GSAP, ScrollTrigger, Marquee, Services, etc.   -->
+<!-- ============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+  (function() {
+    // ---------- HAMBURGER TOGGLE ----------
+    const hamburger = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener('click', function(e) {
+        e.stopPropagation();
+        this.classList.toggle('active');
+        mobileMenu.classList.toggle('open');
+        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          hamburger.classList.remove('active');
+          mobileMenu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+          hamburger.classList.remove('active');
+          mobileMenu.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+      });
+    }
+
+    // ---------- NAVBAR SCROLL EFFECT ----------
+    const navbar = document.getElementById('navbar');
+    let ticking = false;
+
+    window.addEventListener('scroll', function() {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          if (window.scrollY > 40) {
+            navbar.classList.add('scrolled');
+          } else {
+            navbar.classList.remove('scrolled');
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // ----- marquee -----
+    (function() {
+      const exactText = "SINCE 2017 • 100+ BRANDS • AFAQS FOXGLOVE WINNER • PUNE + GURUGRAM • SINCE 2017 • 100+ BRANDS • AFAQS FOXGLOVE WINNER • AS SEEN ON SHARK TANK INDIA";
+      const track = document.getElementById('marqueeTrack');
+      if (track) {
+        let repeated = '';
+        for (let i = 0; i < 3; i++) {
+          repeated += exactText;
+          if (i < 2) repeated += '   •   ';
+        }
+        track.innerHTML = repeated;
+      }
+    })();
+
+    // ----- horizontal scroll -----
+    gsap.registerPlugin(ScrollTrigger);
+    document.addEventListener('DOMContentLoaded', () => {
+      const section = document.querySelector('#horizontal-section');
+      const track = document.querySelector('.horizontal-track');
+      ScrollTrigger.getAll().forEach(st => st.kill());
+      gsap.to(track, {
+        x: () => -(track.scrollWidth - window.innerWidth),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          pin: true,
+          scrub: 1.2,
+          invalidateOnRefresh: true,
+          end: () => '+=' + (track.scrollWidth - window.innerWidth),
+          anticipatePin: 1,
+        }
+      });
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+      window.addEventListener('resize', () => ScrollTrigger.refresh());
+    });
+
+    // ----- SERVICES discrete scroll with freeze -----
+    (function() {
+      const services = [
+        { number: "01", title: "Brand Identity", description: "Builds the complete visual identity: logo, stationery, rebranding, brand refresh.", problem: '"My business looks inconsistent and unprofessional."', included: ["Logo suite", "Colour palette", "Typography system", "Stationery", "Brand style guide"], visual: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=400&fit=crop&crop=center" },
+        { number: "02", title: "Brand Story", description: "Naming, positioning, narrative architecture — the words your brand lives by.", problem: '"Nobody understands what I do or why it matters."', included: ["Brand name", "Positioning statement", "Tagline", "Narrative document"], visual: "https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=400&h=400&fit=crop&crop=center" },
+        { number: "03", title: "Brand Strategy", description: "Complete roadmap, content pillars, platform plan — the blueprint for growth.", problem: '"I post content randomly with no plan."', included: ["Content pillars", "Hook strategy", "Platform calendar", "90-day roadmap"], visual: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=400&fit=crop&crop=center" },
+        { number: "04", title: "Graphic Design", description: "All brand marketing materials, social assets, and presentations.", problem: '"My marketing materials don\'t look premium."', included: ["Social templates", "Pitch decks", "Brochures", "Banners", "Ads"], visual: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=400&fit=crop&crop=center" },
+        { number: "05", title: "Video Production", description: "Brand films, shoots, product videos, and corporate profiles.", problem: '"I have no high-quality visual content representing my business."', included: ["Pre-production", "Shoot", "Post-production", "Final delivery"], visual: "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=400&h=400&fit=crop&crop=center" },
+        { number: "06", title: "Video Editing", description: "AI-assisted editing, motion graphics, and narrative edits.", problem: '"My raw footage looks unpolished."', included: ["Motion graphics", "Colour grading", "Captions", "Music", "Narrative structure"], visual: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop&crop=center" },
+        { number: "07", title: "Content Strategy", description: "Full content ecosystem across all platforms.", problem: '"I don\'t know what to post or when."', included: ["Content plan", "Scripts", "Monthly calendar", "Platform-specific copy"], visual: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&h=400&fit=crop&crop=center" },
+        { number: "08", title: "Platform Branding", description: "Social media management and maintenance.", problem: '"I don\'t have time to manage my social media consistently."', included: ["Profile setup", "Bio optimisation", "Posting", "Engagement", "Monthly report"], visual: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=400&fit=crop&crop=center" },
+        { number: "09", title: "Growth Marketing", description: "Paid campaigns, digital marketing, and lead funnels.", problem: '"I\'m not generating enough leads or revenue online."', included: ["Ad campaign setup", "Targeting", "Creatives", "Lead funnel", "Performance tracking"], visual: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=400&fit=crop&crop=center" }
+      ];
+
+      const pinWrap = document.getElementById('servicesPinWrap');
+      services.forEach((svc) => {
+        const panel = document.createElement('div');
+        panel.className = 'services-panel';
+        panel.innerHTML = `
+          <div class="service-inner">
+            <div class="service-left">
+              <div class="number">${svc.number}</div>
+              <div class="title">${svc.title}</div>
+              <div class="desc">${svc.description}</div>
+              <div class="included">${svc.included.map(item => `<span>${item}</span>`).join(' ')}</div>
+            </div>
+            <div class="service-center"><div class="visual"><img src="${svc.visual}" alt="${svc.title}" loading="lazy" /></div></div>
+            <div class="service-right"><div class="problem">${svc.problem}</div></div>
+          </div>
+        `;
+        pinWrap.appendChild(panel);
+      });
+
+      const panels = gsap.utils.toArray('.services-panel');
+      const total = panels.length;
+      let currentIndex = 0;
+      let isAnimating = false;
+      let wheelAccumulator = 0;
+      const THRESHOLD = 40;
+      let transitionQueue = [];
+      let isFrozen = false;
+
+      panels.forEach((p, i) => {
+        gsap.set(p, {
+          opacity: i === 0 ? 1 : 0,
+          y: i === 0 ? 0 : 40,
+          scale: i === 0 ? 1 : 0.94,
+          zIndex: total - i,
+        });
+      });
+
+      function goToService(targetIndex, direction) {
+        if (isAnimating || isFrozen) return;
+        if (targetIndex < 0 || targetIndex >= total) return;
+        if (targetIndex === currentIndex) return;
+
+        isAnimating = true;
+        const from = currentIndex;
+        const to = targetIndex;
+        const outPanel = panels[from];
+        const inPanel = panels[to];
+
+        const outY = direction === 1 ? -40 : 40;
+        const inY = direction === 1 ? 40 : -40;
+
+        gsap.set(inPanel, {
+          opacity: 0,
+          y: inY * 0.2,
+          scale: 0.97,
+          zIndex: total - to
+        });
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            currentIndex = to;
+            isAnimating = false;
+            wheelAccumulator = 0;
+            if (currentIndex === total - 1) {
+              isFrozen = true;
+              setTimeout(() => {
+                isFrozen = false;
+                if (transitionQueue.length > 0) {
+                  const next = transitionQueue.shift();
+                  goToService(next.target, next.dir);
+                }
+              }, 300);
+            }
+            if (transitionQueue.length > 0 && !isFrozen) {
+              const next = transitionQueue.shift();
+              goToService(next.target, next.dir);
+            }
+          }
+        });
+
+        tl.to(outPanel, {
+          opacity: 0,
+          y: outY,
+          scale: 0.94,
+          duration: 0.6,
+          ease: "power2.inOut"
+        })
+        .to(inPanel, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.6,
+          ease: "power2.inOut"
+        }, 0.05);
+      }
+
+      function handleWheel(e) {
+        if (isAnimating || isFrozen) { 
+          e.preventDefault(); 
+          return; 
+        }
+        const delta = e.deltaY;
+        wheelAccumulator += delta;
+        if (Math.abs(wheelAccumulator) < THRESHOLD) { 
+          e.preventDefault(); 
+          return; 
+        }
+        const dir = wheelAccumulator > 0 ? 1 : -1;
+        const target = currentIndex + dir;
+        if (target < 0 || target >= total) {
+          if ((target < 0 && currentIndex === 0) || (target >= total && currentIndex === total - 1)) {
+            wheelAccumulator = 0;
+            return;
+          }
+          wheelAccumulator = 0;
+          e.preventDefault();
+          return;
+        }
+        e.preventDefault();
+        goToService(target, dir);
+      }
+
+      const pinWrapElement = document.getElementById('servicesPinWrap');
+      pinWrapElement.addEventListener('wheel', handleWheel, { passive: false });
+
+      let touchStartY = 0;
+      let touchMoved = false;
+      pinWrapElement.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+        touchMoved = false;
+      }, { passive: true });
+      pinWrapElement.addEventListener('touchmove', (e) => {
+        if (isAnimating || isFrozen) { 
+          e.preventDefault(); 
+          return; 
+        }
+        const touchY = e.touches[0].clientY;
+        const deltaY = touchStartY - touchY;
+        if (Math.abs(deltaY) > 30 && !touchMoved) {
+          touchMoved = true;
+          const dir = deltaY > 0 ? 1 : -1;
+          const target = currentIndex + dir;
+          if (target >= 0 && target < total) {
+            e.preventDefault();
+            goToService(target, dir);
+          } else {
+            touchMoved = false;
+            touchStartY = touchY;
+          }
+        }
+      }, { passive: false });
+
+      ScrollTrigger.create({
+        trigger: pinWrap,
+        start: "top top",
+        end: "bottom bottom",
+        pin: true,
+        pinSpacing: true,
+        id: "servicesPin",
+      });
+
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+      window.addEventListener('resize', () => ScrollTrigger.refresh());
+    })();
+
+    // ----- Blog card light effect -----
+    (function() {
+      const cards = document.querySelectorAll('[data-card]');
+      cards.forEach(card => {
+        const light = card.querySelector('.card-light');
+        if (!light) return;
+        card.addEventListener('mousemove', function(e) {
+          const rect = this.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const clampedX = Math.max(0, Math.min(x, rect.width));
+          const clampedY = Math.max(0, Math.min(y, rect.height));
+          light.style.setProperty('--mouse-x', clampedX + 'px');
+          light.style.setProperty('--mouse-y', clampedY + 'px');
+        });
+        card.addEventListener('mouseleave', function() {
+          light.style.setProperty('--mouse-x', '50%');
+          light.style.setProperty('--mouse-y', '50%');
+        });
+      });
+      if ('ontouchstart' in window) {
+        cards.forEach(card => {
+          const light = card.querySelector('.card-light');
+          if (light) light.style.opacity = '0';
+        });
+      }
+    })();
+  })();
+</script>
+
+</body>
+</html>
