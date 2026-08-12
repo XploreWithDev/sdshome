@@ -44,13 +44,7 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* ----- hero specific (glass, zoom) ----- */
-    .glass {
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
+    /* ----- hero specific ----- */
     .hero-zoom {
       background-size: 115% auto;
       background-position: 50% 50%;
@@ -61,25 +55,8 @@
     @media (min-width: 1024px) {
       .hero-zoom { background-size: 108% auto; }
     }
-    .sticky-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      width: 100%;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    .logo-big img {
-      height: 3.5rem;
-      width: auto;
-      object-fit: contain;
-      filter: brightness(0) invert(1);
-    }
-    @media (min-width: 640px) {
-      .logo-big img { height: 4.5rem; }
-    }
 
-    /* ----- marquee (from existing) ----- */
+    /* ----- marquee ----- */
     .marquee-wrap {
       overflow: hidden;
       white-space: nowrap;
@@ -209,20 +186,26 @@
       pointer-events: none;
     }
 
-    /* ----- SERVICES SECTION (discrete) ----- */
+    /* ----- SERVICES SECTION — FULL VIEWPORT, NO OVERFLOW ----- */
     .services-root {
       background: #f5f5f5;
       color: #111;
       font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
+      overflow: hidden;
       position: relative;
       z-index: 2;
+      width: 100%;
+      height: 100vh;
+      max-height: 100vh;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
     }
     .services-root .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
     .services-root .font-sans-clean { font-family: 'Inter', sans-serif; }
 
     .services-root header {
-      position: fixed;
+      position: absolute;
       top: 1.5rem;
       left: 2rem;
       z-index: 70;
@@ -255,10 +238,11 @@
     .services-root .hamburger { color: #222; }
 
     .services-root .hero-section {
-      height: 200px;
-      padding: 5rem 2rem 0 2rem;
+      flex: 0 0 auto;
+      padding: clamp(1.2rem, 4vh, 3rem) clamp(1.5rem, 4vw, 4rem) 0 clamp(1.5rem, 4vw, 4rem);
       max-width: 1280px;
       margin: 0 auto;
+      width: 100%;
       position: relative;
       z-index: 5;
       display: flex;
@@ -266,13 +250,13 @@
       justify-content: flex-start;
     }
     .services-root .hero-section .line1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-size: clamp(1.6rem, 4.5vw, 3.5rem);
       font-weight: 300;
       color: #aaa;
       letter-spacing: -0.02em;
     }
     .services-root .hero-section .line2 {
-      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-size: clamp(2rem, 5.5vw, 4.5rem);
       font-family: 'Playfair Display', serif;
       font-style: italic;
       color: #111;
@@ -280,12 +264,12 @@
     }
     .services-root .hero-section .know-more {
       display: inline-block;
-      margin-top: 1rem;
+      margin-top: clamp(0.4rem, 1vh, 1rem);
       background: #111;
       color: white;
-      padding: 0.5rem 1.8rem;
+      padding: 0.4rem 1.6rem;
       border-radius: 40px;
-      font-size: 0.8rem;
+      font-size: clamp(0.65rem, 0.9vw, 0.85rem);
       font-weight: 500;
       transition: background 0.2s;
       align-self: flex-start;
@@ -295,18 +279,19 @@
       width: 100%;
       height: 1px;
       background: #d0d0d0;
-      margin-top: 1.2rem;
+      margin-top: clamp(0.4rem, 1vh, 1.2rem);
     }
 
     .services-root .services-pin-wrap {
-      position: relative;
+      flex: 1 1 auto;
       width: 100%;
-      height: calc(100vh - 200px);
-      min-height: 480px;
+      min-height: 0;
       overflow: hidden;
       background: #f5f5f5;
       touch-action: none;
+      position: relative;
     }
+
     .services-root .services-panel {
       position: absolute;
       top: 0;
@@ -316,22 +301,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.5rem 2rem;
+      padding: clamp(0.3rem, 1.5vh, 1.5rem) clamp(1rem, 3vw, 3rem);
       will-change: transform, opacity;
       pointer-events: none;
       backface-visibility: hidden;
     }
     .services-root .services-panel.active { pointer-events: auto; }
+
     .services-root .service-inner {
-      width: 100%;
-      max-width: 1280px;
-      height: auto;
+      width: min(92vw, 1400px);
+      height: min(82vh, 820px);
+      max-height: 82vh;
+      margin: auto;
       display: grid;
       grid-template-columns: 1fr 1.2fr 1fr;
-      gap: 1.8rem;
+      gap: clamp(0.8rem, 2vw, 2rem);
       align-items: center;
-      padding: 0.5rem 0;
+      padding: 0.2rem 0;
     }
+
     .services-root .service-left {
       display: flex;
       flex-direction: column;
@@ -339,44 +327,45 @@
       align-self: center;
     }
     .services-root .service-left .number {
-      font-size: 0.9rem;
+      font-size: clamp(0.6rem, 0.9vw, 0.9rem);
       letter-spacing: 0.1em;
       color: #888;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.15rem;
     }
     .services-root .service-left .title {
-      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-size: clamp(1.4rem, 3.2vw, 2.8rem);
       font-weight: 500;
       line-height: 1.1;
       letter-spacing: -0.02em;
       color: #111;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.3rem;
     }
     .services-root .service-left .desc {
-      font-size: clamp(0.8rem, 1.1vw, 1rem);
+      font-size: clamp(0.65rem, 0.9vw, 1rem);
       color: #444;
       max-width: 280px;
       line-height: 1.5;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.3rem;
     }
     .services-root .service-left .included {
-      font-size: 0.7rem;
+      font-size: clamp(0.5rem, 0.65vw, 0.7rem);
       color: #666;
       border-top: 1px solid #ddd;
-      padding-top: 0.6rem;
+      padding-top: 0.4rem;
       max-width: 280px;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.3rem;
+      gap: 0.2rem;
     }
     .services-root .service-left .included span {
       display: inline-block;
       background: #eee;
-      padding: 0.15rem 0.7rem;
+      padding: 0.1rem 0.6rem;
       border-radius: 20px;
-      font-size: 0.6rem;
+      font-size: clamp(0.45rem, 0.55vw, 0.6rem);
       color: #222;
     }
+
     .services-root .service-center {
       display: flex;
       justify-content: center;
@@ -384,8 +373,8 @@
       align-self: center;
     }
     .services-root .service-center .visual {
-      width: min(28vw, 320px);
-      height: min(28vw, 320px);
+      width: min(25vw, 320px);
+      height: min(25vw, 320px);
       max-width: 320px;
       max-height: 320px;
       aspect-ratio: 1/1;
@@ -403,6 +392,7 @@
       height: 100%;
       object-fit: cover;
     }
+
     .services-root .service-right {
       display: flex;
       flex-direction: column;
@@ -412,87 +402,146 @@
       align-self: center;
     }
     .services-root .service-right .problem {
-      font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+      font-size: clamp(0.65rem, 0.9vw, 0.95rem);
       color: #333;
       max-width: 220px;
       line-height: 1.5;
       font-weight: 400;
       background: rgba(255,255,255,0.4);
-      padding: 0.8rem 1.2rem;
+      padding: clamp(0.4rem, 1vh, 0.8rem) clamp(0.8rem, 1.5vw, 1.2rem);
       border-radius: 40px;
       backdrop-filter: blur(4px);
     }
 
     @media (max-width: 1024px) {
-      .services-root .service-inner { grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
-      .services-root .service-center .visual { width: min(24vw, 260px); height: min(24vw, 260px); max-width: 260px; max-height: 260px; }
-      .services-root .service-left .title { font-size: clamp(1.5rem, 2.8vw, 2.2rem); }
+      .services-root .service-inner { grid-template-columns: 1fr 1fr 1fr; gap: 1rem; height: min(78vh, 700px); }
+      .services-root .service-center .visual { width: min(24vw, 240px); height: min(24vw, 240px); max-width: 240px; max-height: 240px; }
+      .services-root .service-left .title { font-size: clamp(1.2rem, 2.8vw, 2.2rem); }
     }
     @media (max-width: 768px) {
-      .services-root .service-inner { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 0.8rem; text-align: center; }
+      .services-root .service-inner { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 0.4rem; height: min(72vh, 600px); text-align: center; }
       .services-root .service-left, .services-root .service-right { align-items: center; text-align: center; }
       .services-root .service-left .desc, .services-root .service-left .included { max-width: 100%; }
       .services-root .service-left .included { justify-content: center; }
       .services-root .service-right .problem { max-width: 100%; text-align: center; }
-      .services-root .services-panel { padding: 0.5rem 1rem; align-items: center; }
-      .services-root header { top: 1rem; left: 1rem; }
-      .services-root .header-box { padding: 0.4rem 1rem; gap: 0.8rem; }
-      .services-root .hero-section { height: 160px; padding: 3.5rem 1rem 0 1rem; }
-      .services-root .services-pin-wrap { height: calc(100vh - 160px); min-height: 400px; }
-      .services-root .service-center .visual { width: min(50vw, 220px); height: min(50vw, 220px); max-width: 220px; max-height: 220px; }
-      .services-root .service-left .title { font-size: 1.6rem; }
+      .services-root .services-panel { padding: 0.3rem 0.8rem; align-items: center; }
+      .services-root header { top: 0.8rem; left: 1rem; }
+      .services-root .header-box { padding: 0.3rem 0.8rem; gap: 0.6rem; }
+      .services-root .hero-section { padding: clamp(0.8rem, 2vh, 1.5rem) 1rem 0 1rem; }
+      .services-root .service-center .visual { width: min(40vw, 180px); height: min(40vw, 180px); max-width: 180px; max-height: 180px; }
+      .services-root .service-left .title { font-size: 1.4rem; }
     }
     @media (max-height: 700px) {
-      .services-root .hero-section { height: 140px; padding: 3rem 2rem 0 2rem; }
-      .services-root .hero-section .line1 { font-size: 1.5rem; }
-      .services-root .hero-section .line2 { font-size: 2rem; }
-      .services-root .hero-section .know-more { margin-top: 0.5rem; padding: 0.3rem 1.2rem; font-size: 0.7rem; }
-      .services-root .divider-line { margin-top: 0.6rem; }
-      .services-root .services-pin-wrap { height: calc(100vh - 140px); min-height: 360px; }
-      .services-root .service-center .visual { width: min(22vw, 200px); height: min(22vw, 200px); max-width: 200px; max-height: 200px; }
-      .services-root .service-left .title { font-size: clamp(1.2rem, 2.5vw, 1.8rem); }
-      .services-root .service-left .desc { font-size: 0.75rem; }
-      .services-root .service-left .included { font-size: 0.6rem; padding-top: 0.3rem; }
-      .services-root .service-left .included span { font-size: 0.55rem; padding: 0.1rem 0.5rem; }
-      .services-root .service-right .problem { font-size: 0.75rem; padding: 0.4rem 0.8rem; }
-      .services-root .service-inner { gap: 0.6rem; }
+      .services-root .service-inner { height: min(76vh, 560px); }
+      .services-root .service-center .visual { width: min(22vw, 180px); height: min(22vw, 180px); max-width: 180px; max-height: 180px; }
+      .services-root .service-left .title { font-size: clamp(1rem, 2.2vw, 1.6rem); }
+      .services-root .service-left .desc { font-size: 0.7rem; }
+      .services-root .service-left .included { font-size: 0.5rem; padding-top: 0.2rem; }
+      .services-root .service-left .included span { font-size: 0.45rem; padding: 0.05rem 0.4rem; }
+      .services-root .service-right .problem { font-size: 0.65rem; padding: 0.3rem 0.6rem; }
     }
     @media (max-height: 600px) {
-      .services-root .hero-section { height: 110px; padding: 2rem 2rem 0 2rem; }
-      .services-root .hero-section .line1 { font-size: 1.2rem; }
-      .services-root .hero-section .line2 { font-size: 1.6rem; }
-      .services-root .hero-section .know-more { margin-top: 0.3rem; padding: 0.2rem 1rem; font-size: 0.6rem; }
-      .services-root .divider-line { margin-top: 0.4rem; }
-      .services-root .services-pin-wrap { height: calc(100vh - 110px); min-height: 300px; }
-      .services-root .service-center .visual { width: min(20vw, 150px); height: min(20vw, 150px); max-width: 150px; max-height: 150px; }
-      .services-root .service-left .title { font-size: clamp(1rem, 2vw, 1.4rem); }
-      .services-root .service-left .desc { font-size: 0.65rem; }
-      .services-root .service-left .included { font-size: 0.5rem; padding-top: 0.2rem; }
-      .services-root .service-left .included span { font-size: 0.5rem; padding: 0.05rem 0.4rem; }
-      .services-root .service-right .problem { font-size: 0.65rem; padding: 0.3rem 0.6rem; }
-      .services-root .service-inner { gap: 0.4rem; }
-      .services-root .service-left .number { font-size: 0.7rem; }
+      .services-root .service-inner { height: min(72vh, 420px); }
+      .services-root .service-center .visual { width: min(20vw, 140px); height: min(20vw, 140px); max-width: 140px; max-height: 140px; }
+      .services-root .service-left .title { font-size: clamp(0.9rem, 1.8vw, 1.2rem); }
+      .services-root .service-left .desc { font-size: 0.6rem; }
+      .services-root .service-left .included { font-size: 0.4rem; }
+      .services-root .service-left .included span { font-size: 0.4rem; padding: 0.05rem 0.3rem; }
+      .services-root .service-right .problem { font-size: 0.55rem; padding: 0.2rem 0.5rem; }
+      .services-root .service-left .number { font-size: 0.6rem; }
     }
 
     @media (max-width: 1024px) { .marquee-track { font-size: 2.8rem; } .marquee-wrap { padding: 20px 0; } }
-    @media (max-width: 768px) { .marquee-track { font-size: 2rem; letter-spacing: 0.03em; } .marquee-wrap { padding: 16px 0; } }
-    @media (max-width: 480px) { .marquee-track { font-size: 1.3rem; letter-spacing: 0.02em; } .marquee-wrap { padding: 12px 0; } }
+    @media (max-width: 768px) { .marquee-track { font-size: 2rem; } .marquee-wrap { padding: 16px 0; } }
+    @media (max-width: 480px) { .marquee-track { font-size: 1.3rem; } .marquee-wrap { padding: 12px 0; } }
     ::-webkit-scrollbar { display: none; }
 
-    /* ----- BLOG CARDS ----- */
+    /* ============================================================ */
+    /* REDESIGNED BLOG SECTION — PREMIUM EDITORIAL LAYOUT          */
+    /* ============================================================ */
+    .blog-section {
+      background: #f7f7f7;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100%;
+    }
+    .blog-container {
+      max-width: 1560px;
+      width: calc(100% - 120px);
+      margin: 0 auto;
+      padding: 4rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 70vh;
+    }
+
+    /* HEADER AREA — two‑column row with generous gap */
+    .blog-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      width: 100%;
+      margin-bottom: 5rem; /* large breathing space */
+    }
+    .blog-header-left {
+      flex: 0 0 55%;
+      max-width: 55%;
+    }
+    .blog-header-left h1 {
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 400;
+      color: #8a8a8a;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .blog-header-left h1 .italic {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #111;
+      font-weight: 500;
+    }
+    .blog-header-right {
+      flex: 0 0 32%;
+      max-width: 32%;
+      text-align: right;
+    }
+    .blog-header-right p {
+      font-size: clamp(0.85rem, 1vw, 1.05rem);
+      color: #444;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    /* CARD GRID — 4 equal columns, with gap */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
+      width: 100%;
+    }
+
     .blog-card {
       position: relative;
       overflow: hidden;
       cursor: pointer;
-      border-radius: 16px;
+      border-radius: 20px;
+      background: #e5e5e5;
+      aspect-ratio: 16 / 14; /* more height for text below */
       transition: box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
     }
     .blog-card .card-image-wrap {
       position: relative;
       overflow: hidden;
-      border-radius: 16px;
-      aspect-ratio: 4/3;
-      background: #e5e5e5;
+      width: 100%;
+      flex: 0 0 65%; /* image takes 65% of card height */
+      border-radius: 20px 20px 0 0;
     }
     .blog-card .card-image-wrap img {
       display: block;
@@ -501,7 +550,8 @@
       object-fit: cover;
       transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
-    .blog-card:hover .card-image-wrap img { transform: scale(1.05); }
+    .blog-card:hover .card-image-wrap img { transform: scale(1.04); }
+
     .blog-card .card-light {
       position: absolute;
       inset: 0;
@@ -509,37 +559,79 @@
       opacity: 0;
       transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       z-index: 5;
-      border-radius: 16px;
+      border-radius: 20px 20px 0 0;
       background: radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.07) 18%, rgba(255,255,255,0.025) 35%, transparent 60%);
       will-change: opacity, background;
     }
     .blog-card:hover .card-light { opacity: 1; }
-    .blog-card .card-light::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.035);
-      pointer-events: none;
+
+    /* TEXT CONTENT BELOW IMAGE — black text */
+    .blog-card .card-content {
+      flex: 1;
+      padding: 1rem 1.25rem 1.25rem 1.25rem;
+      background: #f7f7f7;
+      color: #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 0 0 20px 20px;
     }
-    .blog-card .card-content { position: relative; z-index: 6; }
-    .blog-card .card-image-wrap .card-light { border-radius: 16px; }
-    .blog-card .card-content h2 { transition: color 0.3s ease; color: #000; }
-    .blog-card:hover .card-content h2 { color: #4b4b4b; }
-    .blog-card .card-content .tag { color: #000; }
+    .blog-card .card-content .tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.2rem;
+    }
+    .blog-card .card-content h2 {
+      font-size: clamp(0.9rem, 1.1vw, 1.2rem);
+      font-weight: 500;
+      line-height: 1.3;
+      color: #111;
+      margin-top: 0.1rem;
+    }
+    .blog-card .card-content .meta {
+      font-size: 0.6rem;
+      color: #777;
+      margin-top: 0.25rem;
+    }
+
+    /* tablet: 2 columns */
+    @media (max-width: 1024px) {
+      .blog-container { width: calc(100% - 60px); padding: 3rem 0; }
+      .blog-header-left { flex: 0 0 60%; max-width: 60%; }
+      .blog-header-right { flex: 0 0 35%; max-width: 35%; }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      .blog-header { margin-bottom: 3.5rem; }
+      .blog-card .card-image-wrap { flex: 0 0 60%; }
+    }
+
+    /* mobile: 1 column */
     @media (max-width: 640px) {
+      .blog-container { width: calc(100% - 32px); padding: 2rem 0; }
+      .blog-header { flex-direction: column; align-items: flex-start; margin-bottom: 2.5rem; }
+      .blog-header-left { flex: 0 0 100%; max-width: 100%; }
+      .blog-header-right { flex: 0 0 100%; max-width: 100%; text-align: left; margin-top: 0.5rem; }
+      .blog-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+      .blog-card { aspect-ratio: auto; }
+      .blog-card .card-image-wrap { flex: 0 0 55%; }
       .blog-card .card-light {
         background: radial-gradient(circle 140px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.05) 20%, transparent 55%);
       }
     }
 
-    /* ----- EXTRACTED CONTACT PAGE STYLES (ONLY LINES, NO BOXES) ----- */
+    /* small screens: reduce horizontal padding */
+    @media (max-width: 480px) {
+      .blog-container { width: calc(100% - 24px); }
+    }
+
+    /* ----- CONTACT FORM LINES ----- */
     .text-brand-blue { color: #235be8; }
     .bg-brand-blue { background-color: #235be8; }
     .border-brand-blue { border-color: #235be8; }
     .bg-light-blue { background-color: #e2e8f6; }
 
-    /* FORM INPUTS — ONLY BOTTOM BORDER (line), NO BOX */
     .form-input {
       width: 100%;
       background-color: transparent;
@@ -731,9 +823,7 @@
 </head>
 <body>
 
-<!-- ============================================================ -->
-<!-- EXTRACTED NAVBAR (fixed, glass, with mobile menu)            -->
-<!-- ============================================================ -->
+<!-- ===== NAVBAR (fixed) ===== -->
 <header class="navbar-fixed" id="navbar">
     <nav class="w-full flex justify-between items-center">
         <div class="flex items-center">
@@ -772,15 +862,13 @@
 </div>
 
 <!-- ============================================================ -->
-<!-- PAGE CONTENT (wrapped in .nav-offset to clear fixed navbar)  -->
+<!-- PAGE CONTENT (wrapped in .nav-offset)                        -->
 <!-- ============================================================ -->
 <div class="nav-offset">
 
-  <!-- ===== NEW HERO SECTION (with sticky nav) ===== -->
+  <!-- ===== HERO ===== -->
   <main class="relative min-h-screen bg-cover bg-center bg-no-repeat flex flex-col hero-zoom bg-hero">
     <div class="absolute inset-0 bg-black/20 z-0"></div>
-
-    <!-- Hero Content -->
     <div class="relative z-10 flex-1 flex items-center px-4 sm:px-12 md:px-24 pb-20 pt-4">
       <div class="max-w-7xl mx-auto w-full">
         <div class="max-w-2xl w-full pt-8 md:pt-12 lg:pt-16">
@@ -903,8 +991,8 @@
     </div>
   </section>
 
-  <!-- ===== SERVICES ===== -->
-  <div class="services-root">
+  <!-- ===== SERVICES — FULL VIEWPORT, NO OVERFLOW ===== -->
+  <div class="services-root" id="servicesRoot">
     <header>
       <div class="header-box">
         <div class="logo-icon">The<br/>Design<br/>Trip</div>
@@ -931,77 +1019,82 @@
     <div class="after-services" id="afterServices"></div>
   </div>
 
-  <!-- ===== BLOG ===== -->
-  <main class="max-w-[1600px] mx-auto px-12 pt-20 pb-20 bg-[#f7f7f7]">
-    <section class="flex flex-col md:flex-row md:justify-between md:items-end mb-20 gap-8">
-      <div>
-        <h1 class="text-5xl md:text-7xl text-gray-500 font-medium tracking-tight">
-          Notes from<br/>
-          <span class="font-serif-italic text-black">the studio</span>
-        </h1>
-      </div>
-      <div class="max-w-sm">
-        <p class="text-sm text-gray-600 leading-relaxed text-right md:text-left">
-          A detailed exploration of processes, diverse opinions, and insightful observations on design principles that truly work
-        </p>
-      </div>
-    </section>
-
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <article class="blog-card group" data-card>
-        <div class="card-image-wrap">
-          <img alt="Prompting Is the New Superpower" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcBouc1chIvVv3g7nx1Qtcj56TLm0jVzwJXrq6ssUX4bx13izvcl4nnfV2G9VQ-gH099HWH4XXV-jISLpTigaOBnE9Lqio6v61-pcDkJM_ZnRJRYNEsXrzx3WQCCi7Fk4gtxqDxu8ACvELq7BD7PV4WGklRi_7hDLK7myw14qdn8pOBFpfub_3vHEW6SlGZO3zt4-CCyrDymYZqrUbFGMqbO_6HNMwXfD8S9MkTU5hJjNH_Y4lZptm"/>
-          <div class="card-light"></div>
-        </div>
-        <div class="card-content space-y-2 mt-4">
-          <span class="text-xs text-gray-500 font-medium">Design</span>
-          <h2 class="text-xl font-medium leading-snug group-hover:text-gray-600 transition-colors">Prompting Is the New Superpower, But Are We All...</h2>
-          <p class="text-xs text-gray-400">1 min read · 31 Dec 2025</p>
-        </div>
-      </article>
-      <article class="blog-card group" data-card>
-        <div class="card-image-wrap">
-          <img alt="How Your Brain Solves Problems" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8N7zXqTwxwUZKvBuW-CbmBwPpbJjs5FLmfdsNGM-tyxE8H3BthQemN-dVz7k7tf-xA2m6FxUNgROM2Hc8aVGMYwrtxDkuAtN5S8FzxGHbuoSf1m8QxwpVW210B5thvi0sVfNbraED6Mrlg3kid4FhUbzN80s0k2Py7v9dGgPrKpCnK5Na7PLacOzsS5TdZN7XuykphiXqINxkXu-KM2r576AU81b7rQdci9Wjg5ulV9eh_spGGe6f"/>
-          <div class="card-light"></div>
-        </div>
-        <div class="card-content space-y-2 mt-4">
-          <span class="text-xs text-gray-500 font-medium">AI</span>
-          <h2 class="text-xl font-medium leading-snug group-hover:text-gray-600 transition-colors">How Your Brain Solves Problems and Invents Cool...</h2>
-          <p class="text-xs text-gray-400">1 min read · 31 Dec 2025</p>
-        </div>
-      </article>
-      <article class="blog-card group" data-card>
-        <div class="card-image-wrap">
-          <img alt="The Shift from Human-Centered Design" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWrkQ8lItyjIQlrYrNDJbB1EADxLb8uSXapWwsqMurFB930sJ4QLRnbqP5ON-5KLyO1rbCSBG9D3pJ5Ai5HXzh1wYJQMEAoVZKWelt73fPJU44mvOYzT5v55zBsaRgtrz8Z-pUJDJSnrm3q5pwFNh2LP1LivAhqKfyyb_xLtI0dyTdO-0TS419kuhQ_vWn-47USWtZ-IqO-B4jKQmwxrsvK7ztRaMnd7I7gQzwxv3HhI0GwAYz_6D3"/>
-          <div class="card-light"></div>
-        </div>
-        <div class="card-content space-y-2 mt-4">
-          <span class="text-xs text-gray-500 font-medium">Tech</span>
-          <h2 class="text-xl font-medium leading-snug group-hover:text-gray-600 transition-colors">The Shift from Human-Centered Design to Humanity...</h2>
-          <p class="text-xs text-gray-400">1 min read · 31 Dec 2025</p>
-        </div>
-      </article>
-      <article class="blog-card group" data-card>
-        <div class="card-image-wrap">
-          <img alt="Virtual Reality even while you sleep" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLhOHAdIS_fE_oTDYAOey6KJVM2OqabSnB_7D_wx4zXFQWLpI4N6u8AIwcSliKOGkzLuZp-hIxI435dDcReLUZYYFio38h35CBCGmhU1DNhKtE9BxrnLAIWxOvYjndx4h9MZy9UOKAPW0baQ0f1E6I2SV5YOV7pSfnBf1X_6Yxeb-DYpBFFebHS1FS4zw76wxA1Yn1NZYeNdJgWpkAV0SvTrn7RaIvwif583AoyHNvH8KHxJPC70Di"/>
-          <div class="card-light"></div>
-        </div>
-        <div class="card-content space-y-2 mt-4">
-          <span class="text-xs text-gray-500 font-medium">Design</span>
-          <h2 class="text-xl font-medium leading-snug group-hover:text-gray-600 transition-colors">Get access to Virtual Reality even while you sleep</h2>
-          <p class="text-xs text-gray-400">1 min read · 31 Dec 2025</p>
-        </div>
-      </article>
-    </section>
-  </main>
-
   <!-- ============================================================ -->
-  <!-- CONTACT / LET'S BUILD SECTION — ONLY LINES, NO BOXES        -->
+  <!-- REDESIGNED BLOG SECTION — TEXT UNDER IMAGE, BLACK TEXT       -->
   <!-- ============================================================ -->
+  <section class="blog-section">
+    <div class="blog-container">
+      <!-- HEADER: two columns -->
+      <div class="blog-header">
+        <div class="blog-header-left">
+          <h1>
+            Notes from<br/>
+            <span class="italic">the studio</span>
+          </h1>
+        </div>
+        <div class="blog-header-right">
+          <p>
+            A detailed exploration of processes, diverse opinions, and insightful observations on design principles that truly work
+          </p>
+        </div>
+      </div>
+
+      <!-- CARDS: 4 columns, image on top, text below (black) -->
+      <div class="blog-grid">
+        <article class="blog-card group" data-card>
+          <div class="card-image-wrap">
+            <img alt="Prompting Is the New Superpower" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcBouc1chIvVv3g7nx1Qtcj56TLm0jVzwJXrq6ssUX4bx13izvcl4nnfV2G9VQ-gH099HWH4XXV-jISLpTigaOBnE9Lqio6v61-pcDkJM_ZnRJRYNEsXrzx3WQCCi7Fk4gtxqDxu8ACvELq7BD7PV4WGklRi_7hDLK7myw14qdn8pOBFpfub_3vHEW6SlGZO3zt4-CCyrDymYZqrUbFGMqbO_6HNMwXfD8S9MkTU5hJjNH_Y4lZptm" />
+            <div class="card-light"></div>
+          </div>
+          <div class="card-content">
+            <span class="tag">Design</span>
+            <h2>Prompting Is the New Superpower, But Are We All...</h2>
+            <p class="meta">1 min read · 31 Dec 2025</p>
+          </div>
+        </article>
+
+        <article class="blog-card group" data-card>
+          <div class="card-image-wrap">
+            <img alt="How Your Brain Solves Problems" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8N7zXqTwxwUZKvBuW-CbmBwPpbJjs5FLmfdsNGM-tyxE8H3BthQemN-dVz7k7tf-xA2m6FxUNgROM2Hc8aVGMYwrtxDkuAtN5S8FzxGHbuoSf1m8QxwpVW210B5thvi0sVfNbraED6Mrlg3kid4FhUbzN80s0k2Py7v9dGgPrKpCnK5Na7PLacOzsS5TdZN7XuykphiXqINxkXu-KM2r576AU81b7rQdci9Wjg5ulV9eh_spGGe6f" />
+            <div class="card-light"></div>
+          </div>
+          <div class="card-content">
+            <span class="tag">AI</span>
+            <h2>How Your Brain Solves Problems and Invents Cool...</h2>
+            <p class="meta">1 min read · 31 Dec 2025</p>
+          </div>
+        </article>
+
+        <article class="blog-card group" data-card>
+          <div class="card-image-wrap">
+            <img alt="The Shift from Human-Centered Design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWrkQ8lItyjIQlrYrNDJbB1EADxLb8uSXapWwsqMurFB930sJ4QLRnbqP5ON-5KLyO1rbCSBG9D3pJ5Ai5HXzh1wYJQMEAoVZKWelt73fPJU44mvOYzT5v55zBsaRgtrz8Z-pUJDJSnrm3q5pwFNh2LP1LivAhqKfyyb_xLtI0dyTdO-0TS419kuhQ_vWn-47USWtZ-IqO-B4jKQmwxrsvK7ztRaMnd7I7gQzwxv3HhI0GwAYz_6D3" />
+            <div class="card-light"></div>
+          </div>
+          <div class="card-content">
+            <span class="tag">Tech</span>
+            <h2>The Shift from Human-Centered Design to Humanity...</h2>
+            <p class="meta">1 min read · 31 Dec 2025</p>
+          </div>
+        </article>
+
+        <article class="blog-card group" data-card>
+          <div class="card-image-wrap">
+            <img alt="Virtual Reality even while you sleep" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLhOHAdIS_fE_oTDYAOey6KJVM2OqabSnB_7D_wx4zXFQWLpI4N6u8AIwcSliKOGkzLuZp-hIxI435dDcReLUZYYFio38h35CBCGmhU1DNhKtE9BxrnLAIWxOvYjndx4h9MZy9UOKAPW0baQ0f1E6I2SV5YOV7pSfnBf1X_6Yxeb-DYpBFFebHS1FS4zw76wxA1Yn1NZYeNdJgWpkAV0SvTrn7RaIvwif583AoyHNvH8KHxJPC70Di" />
+            <div class="card-light"></div>
+          </div>
+          <div class="card-content">
+            <span class="tag">Design</span>
+            <h2>Get access to Virtual Reality even while you sleep</h2>
+            <p class="meta">1 min read · 31 Dec 2025</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
   <div class="bg-[#f1f2f2] text-[#1a1a1a]">
     <main class="flex flex-col lg:flex-row relative z-10 w-full max-w-[1600px] mx-auto">
-        
-      <!-- Left Column: Typography & Graphics -->
       <section class="w-full lg:w-5/12 p-8 md:p-16 lg:p-20 relative flex flex-col justify-start pt-16 lg:pt-32 min-h-[50vh] lg:min-h-0">
         <div class="relative z-10">
           <div class="mb-16 inline-block">
@@ -1011,7 +1104,6 @@
               <div class="w-1.5 h-1.5 rounded-full bg-brand-blue ml-[-1px]"></div>
             </div>
           </div>
-
           <h1 class="text-[3.5rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.05] font-medium tracking-tight text-black">
             Let's Build<br>
             Something<br>
@@ -1020,11 +1112,9 @@
         </div>
       </section>
 
-      <!-- Right Column: Form Area — ONLY BOTTOM BORDER LINES, NO BOXES -->
       <section class="w-full lg:w-7/12 p-8 md:p-16 lg:p-24 lg:pl-12 flex flex-col justify-start pt-8 lg:pt-32 relative z-10">
         <div class="max-w-[700px] w-full">
           <h2 class="text-xl md:text-2xl font-medium text-black mb-8">WHAT DO YOU NEED?</h2>
-
           <div class="flex flex-wrap gap-3 md:gap-4 mb-16">
             <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Brand Identity</button>
             <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Brand Story</button>
@@ -1046,7 +1136,6 @@
                 <input type="text" id="company" placeholder="Company / Brand" class="form-input">
               </div>
             </div>
-
             <div class="flex flex-col md:flex-row gap-8 md:gap-10">
               <div class="w-full">
                 <input type="email" id="email" placeholder="Email Address" class="form-input">
@@ -1055,11 +1144,9 @@
                 <input type="tel" id="phone" placeholder="Phone Number" class="form-input">
               </div>
             </div>
-
             <div class="w-full mt-4">
               <input type="text" id="project" placeholder="Tell Us About Your Project" class="form-input pb-4">
             </div>
-
             <div class="mt-8 flex flex-col gap-4">
               <button type="button" class="w-full flex items-center justify-between border border-black rounded-full px-2 py-2 hover:bg-gray-100 transition-colors group">
                 <span class="pl-8 text-sm font-semibold tracking-widest uppercase text-black flex-grow text-center group-hover:translate-x-2 transition-transform">START A CONVERSATION</span>
@@ -1067,7 +1154,6 @@
                   <i class="ph ph-arrow-right text-lg text-black group-hover:text-white transition-colors"></i>
                 </div>
               </button>
-              
               <div class="flex items-center gap-2 mt-2 px-4">
                 <div class="w-4 h-4 rounded-full border border-gray-500 bg-transparent flex-shrink-0"></div>
                 <span class="text-sm text-gray-600 italic">we usually reply within 24 hours.</span>
@@ -1076,7 +1162,6 @@
           </form>
         </div>
       </section>
-
     </main>
   </div>
 
@@ -1173,7 +1258,7 @@
       window.addEventListener('resize', () => ScrollTrigger.refresh());
     });
 
-    // ----- SERVICES discrete scroll with freeze -----
+    // ----- SERVICES discrete scroll — full viewport, no overflow -----
     (function() {
       const services = [
         { number: "01", title: "Brand Identity", description: "Builds the complete visual identity: logo, stationery, rebranding, brand refresh.", problem: '"My business looks inconsistent and unprofessional."', included: ["Logo suite", "Colour palette", "Typography system", "Stationery", "Brand style guide"], visual: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=400&fit=crop&crop=center" },
@@ -1338,15 +1423,6 @@
           }
         }
       }, { passive: false });
-
-      ScrollTrigger.create({
-        trigger: pinWrap,
-        start: "top top",
-        end: "bottom bottom",
-        pin: true,
-        pinSpacing: true,
-        id: "servicesPin",
-      });
 
       window.addEventListener('load', () => ScrollTrigger.refresh());
       window.addEventListener('resize', () => ScrollTrigger.refresh());
