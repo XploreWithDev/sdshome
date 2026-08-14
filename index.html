@@ -204,39 +204,7 @@
     .services-root .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
     .services-root .font-sans-clean { font-family: 'Inter', sans-serif; }
 
-    .services-root header {
-      position: absolute;
-      top: 1.5rem;
-      left: 2rem;
-      z-index: 70;
-    }
-    .services-root .header-box {
-      background: rgba(255,255,255,0.7);
-      backdrop-filter: blur(8px);
-      border-radius: 2rem;
-      padding: 0.6rem 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1.2rem;
-      border: 1px solid rgba(255,255,255,0.5);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-    }
-    .services-root .logo-icon {
-      width: 2.2rem;
-      height: 2.2rem;
-      background: #111;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 0.45rem;
-      font-weight: 600;
-      line-height: 1.2;
-      text-align: center;
-    }
-    .services-root .hamburger { color: #222; }
-
+    /* header removed — no "The Design Trip" navigation */
     .services-root .hero-section {
       flex: 0 0 auto;
       padding: clamp(1.2rem, 4vh, 3rem) clamp(1.5rem, 4vw, 4rem) 0 clamp(1.5rem, 4vw, 4rem);
@@ -425,8 +393,6 @@
       .services-root .service-left .included { justify-content: center; }
       .services-root .service-right .problem { max-width: 100%; text-align: center; }
       .services-root .services-panel { padding: 0.3rem 0.8rem; align-items: center; }
-      .services-root header { top: 0.8rem; left: 1rem; }
-      .services-root .header-box { padding: 0.3rem 0.8rem; gap: 0.6rem; }
       .services-root .hero-section { padding: clamp(0.8rem, 2vh, 1.5rem) 1rem 0 1rem; }
       .services-root .service-center .visual { width: min(40vw, 180px); height: min(40vw, 180px); max-width: 180px; max-height: 180px; }
       .services-root .service-left .title { font-size: 1.4rem; }
@@ -906,7 +872,7 @@
   <!-- ===== VIDEO ===== -->
   <div class="video-container" style="height: 100vh;">
     <video id="myVideo" autoplay loop muted playsinline>
-      <source src="https://assets.mixkit.co/videos/preview/mixkit-essential-oil-dropping-into-a-glass-bottle-41586-large.mp4" type="video/mp4" />
+      <source src="https://assets.mixkit.co/videos/2385/2385-720.mp4" type="video/mp4" />
     </video>
   </div>
 
@@ -993,17 +959,6 @@
 
   <!-- ===== SERVICES — FULL VIEWPORT, NO OVERFLOW ===== -->
   <div class="services-root" id="servicesRoot">
-    <header>
-      <div class="header-box">
-        <div class="logo-icon">The<br/>Design<br/>Trip</div>
-        <button class="hamburger focus:outline-none">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
-        </button>
-      </div>
-    </header>
-
     <div class="hero-section">
       <div class="flex flex-wrap items-end justify-between">
         <div>
