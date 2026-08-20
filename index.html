@@ -4,15 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>SDS · Where Visionary Brands Begin</title>
-
-  <!-- Google Fonts: DM Sans + Playfair Display, Inter, Montserrat -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
   <script>
     tailwind.config = {
       theme: {
@@ -22,18 +19,15 @@
             serif: ['"Playfair Display"', 'serif'],
           },
           backgroundImage: {
-            'hero': "url('https://i.postimg.cc/SKJ3Hyzx/image.png')",
+            'hero': "url('https://i.postimg.cc/8CZ09Tbs/image.png')",
           }
         }
       }
     }
   </script>
-
   <!-- Phosphor Icons -->
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
   <style>
-    /* ----- global reset & base ----- */
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: 'Inter', sans-serif;
@@ -42,9 +36,8 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      padding-top: 0;
     }
-
-    /* ----- hero specific ----- */
     .hero-zoom {
       background-size: 115% auto;
       background-position: 50% 50%;
@@ -55,8 +48,7 @@
     @media (min-width: 1024px) {
       .hero-zoom { background-size: 108% auto; }
     }
-
-    /* ----- marquee ----- */
+    /* marquee */
     .marquee-wrap {
       overflow: hidden;
       white-space: nowrap;
@@ -83,8 +75,8 @@
       100% { transform: translateX(-50%); }
     }
     .marquee-track span { display: inline-block; padding-right: 60px; }
-
-    /* ----- video container ----- */
+    
+    /* video container */
     .video-container {
       flex: 1;
       display: flex;
@@ -107,8 +99,7 @@
       object-fit: cover;
       background: #000;
     }
-
-    /* ----- horizontal section ----- */
+    /* horizontal section */
     #horizontal-section {
       position: relative;
       width: 100%;
@@ -121,7 +112,7 @@
       flex-wrap: nowrap;
       will-change: transform;
       height: 100%;
-      align-items: stretch;
+      align-items: center;
       width: max-content;
     }
     .logo-grid-wrapper {
@@ -176,17 +167,74 @@
       height: 100%;
       min-height: 460px;
       position: relative;
-      transition: transform 0.2s;
+      background: #1a1a2e;
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6);
+      will-change: transform, opacity, filter, box-shadow;
+      transition: none;
+      z-index: 1;
     }
-    @media (min-width: 768px) { .project-card { width: 520px; } }
+    @media (min-width: 768px) {
+      .project-card {
+        width: 520px;
+      }
+    }
     .card-gradient {
       background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 30%, transparent 100%);
       position: absolute;
       inset: 0;
       pointer-events: none;
+      z-index: 2;
+      border-radius: 32px;
     }
-
-    /* ----- SERVICES SECTION — FULL VIEWPORT, NO OVERFLOW ----- */
+    .project-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.3) translate(0px, 0px);
+      will-change: transform;
+      z-index: 1;
+      border-radius: 32px;
+      transition: none;
+    }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.15);
+      z-index: 1;
+      border-radius: 32px;
+    }
+    .project-card .card-content-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 1.5rem 2rem 1.5rem;
+      z-index: 3;
+    }
+    .project-card .card-content-bottom h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: white;
+      margin-bottom: 0.25rem;
+    }
+    .project-card .card-content-bottom p {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      max-width: 90%;
+      margin-bottom: 0.5rem;
+    }
+    .project-card .card-content-bottom .tags {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    /* Services */
     .services-root {
       background: #f5f5f5;
       color: #111;
@@ -203,8 +251,6 @@
     }
     .services-root .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
     .services-root .font-sans-clean { font-family: 'Inter', sans-serif; }
-
-    /* header removed — no "The Design Trip" navigation */
     .services-root .hero-section {
       flex: 0 0 auto;
       padding: clamp(1.2rem, 4vh, 3rem) clamp(1.5rem, 4vw, 4rem) 0 clamp(1.5rem, 4vw, 4rem);
@@ -249,7 +295,6 @@
       background: #d0d0d0;
       margin-top: clamp(0.4rem, 1vh, 1.2rem);
     }
-
     .services-root .services-pin-wrap {
       flex: 1 1 auto;
       width: 100%;
@@ -259,7 +304,6 @@
       touch-action: none;
       position: relative;
     }
-
     .services-root .services-panel {
       position: absolute;
       top: 0;
@@ -275,7 +319,6 @@
       backface-visibility: hidden;
     }
     .services-root .services-panel.active { pointer-events: auto; }
-
     .services-root .service-inner {
       width: min(92vw, 1400px);
       height: min(82vh, 820px);
@@ -287,7 +330,6 @@
       align-items: center;
       padding: 0.2rem 0;
     }
-
     .services-root .service-left {
       display: flex;
       flex-direction: column;
@@ -333,7 +375,6 @@
       font-size: clamp(0.45rem, 0.55vw, 0.6rem);
       color: #222;
     }
-
     .services-root .service-center {
       display: flex;
       justify-content: center;
@@ -360,7 +401,6 @@
       height: 100%;
       object-fit: cover;
     }
-
     .services-root .service-right {
       display: flex;
       flex-direction: column;
@@ -380,7 +420,6 @@
       border-radius: 40px;
       backdrop-filter: blur(4px);
     }
-
     @media (max-width: 1024px) {
       .services-root .service-inner { grid-template-columns: 1fr 1fr 1fr; gap: 1rem; height: min(78vh, 700px); }
       .services-root .service-center .visual { width: min(24vw, 240px); height: min(24vw, 240px); max-width: 240px; max-height: 240px; }
@@ -416,15 +455,12 @@
       .services-root .service-right .problem { font-size: 0.55rem; padding: 0.2rem 0.5rem; }
       .services-root .service-left .number { font-size: 0.6rem; }
     }
-
     @media (max-width: 1024px) { .marquee-track { font-size: 2.8rem; } .marquee-wrap { padding: 20px 0; } }
     @media (max-width: 768px) { .marquee-track { font-size: 2rem; } .marquee-wrap { padding: 16px 0; } }
     @media (max-width: 480px) { .marquee-track { font-size: 1.3rem; } .marquee-wrap { padding: 12px 0; } }
     ::-webkit-scrollbar { display: none; }
 
-    /* ============================================================ */
-    /* REDESIGNED BLOG SECTION — PREMIUM EDITORIAL LAYOUT          */
-    /* ============================================================ */
+    /* Blog */
     .blog-section {
       background: #f7f7f7;
       padding: 0;
@@ -444,15 +480,13 @@
       justify-content: center;
       min-height: 70vh;
     }
-
-    /* HEADER AREA — two‑column row with generous gap */
     .blog-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
       width: 100%;
-      margin-bottom: 5rem; /* large breathing space */
+      margin-bottom: 5rem;
     }
     .blog-header-left {
       flex: 0 0 55%;
@@ -482,22 +516,19 @@
       line-height: 1.6;
       font-weight: 400;
     }
-
-    /* CARD GRID — 4 equal columns, with gap */
     .blog-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 1.75rem;
       width: 100%;
     }
-
     .blog-card {
       position: relative;
       overflow: hidden;
       cursor: pointer;
       border-radius: 20px;
       background: #e5e5e5;
-      aspect-ratio: 16 / 14; /* more height for text below */
+      aspect-ratio: 16 / 14;
       transition: box-shadow 0.3s ease;
       display: flex;
       flex-direction: column;
@@ -506,7 +537,7 @@
       position: relative;
       overflow: hidden;
       width: 100%;
-      flex: 0 0 65%; /* image takes 65% of card height */
+      flex: 0 0 65%;
       border-radius: 20px 20px 0 0;
     }
     .blog-card .card-image-wrap img {
@@ -517,7 +548,6 @@
       transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
     .blog-card:hover .card-image-wrap img { transform: scale(1.04); }
-
     .blog-card .card-light {
       position: absolute;
       inset: 0;
@@ -530,8 +560,6 @@
       will-change: opacity, background;
     }
     .blog-card:hover .card-light { opacity: 1; }
-
-    /* TEXT CONTENT BELOW IMAGE — black text */
     .blog-card .card-content {
       flex: 1;
       padding: 1rem 1.25rem 1.25rem 1.25rem;
@@ -562,8 +590,6 @@
       color: #777;
       margin-top: 0.25rem;
     }
-
-    /* tablet: 2 columns */
     @media (max-width: 1024px) {
       .blog-container { width: calc(100% - 60px); padding: 3rem 0; }
       .blog-header-left { flex: 0 0 60%; max-width: 60%; }
@@ -572,8 +598,6 @@
       .blog-header { margin-bottom: 3.5rem; }
       .blog-card .card-image-wrap { flex: 0 0 60%; }
     }
-
-    /* mobile: 1 column */
     @media (max-width: 640px) {
       .blog-container { width: calc(100% - 32px); padding: 2rem 0; }
       .blog-header { flex-direction: column; align-items: flex-start; margin-bottom: 2.5rem; }
@@ -586,277 +610,327 @@
         background: radial-gradient(circle 140px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.05) 20%, transparent 55%);
       }
     }
-
-    /* small screens: reduce horizontal padding */
     @media (max-width: 480px) {
       .blog-container { width: calc(100% - 24px); }
     }
 
-    /* ----- CONTACT FORM LINES ----- */
-    .text-brand-blue { color: #235be8; }
-    .bg-brand-blue { background-color: #235be8; }
-    .border-brand-blue { border-color: #235be8; }
-    .bg-light-blue { background-color: #e2e8f6; }
-
-    .form-input {
-      width: 100%;
-      background-color: transparent;
-      border: none;
-      border-bottom: 1px solid #b3b3b3;
-      padding: 0.5rem 0;
-      font-size: 0.875rem;
-      color: #333;
-      transition: border-color 0.3s ease;
-      outline: none;
-      border-radius: 0;
-      box-shadow: none;
-    }
-    .form-input:focus {
-      border-bottom-color: #1a1a1a;
-      outline: none;
-      box-shadow: none;
-    }
-    .form-input::placeholder {
-      color: #4a4a4a;
-      font-weight: 400;
-    }
-
-    .navbar-fixed {
+    /* Collapsible navigation */
+    .nav-container {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
+      top: 16px;
+      left: 16px;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px) saturate(180%);
-      -webkit-backdrop-filter: blur(12px) saturate(180%);
-      border-bottom: 1px solid rgba(0,0,0,0.04);
-      transition: all 0.3s ease;
-      height: 88px;
-      display: flex;
-      align-items: center;
-      padding: 0 2rem;
-    }
-    @media (min-width: 640px) {
-      .navbar-fixed { padding: 0 3rem; }
-    }
-    .navbar-fixed.scrolled {
-      box-shadow: 0 4px 32px rgba(0,0,0,0.04);
-      background: rgba(255, 255, 255, 0.96);
-    }
-    .nav-offset { padding-top: 88px; }
-
-    .nav-logo {
-      height: 48px;
+      background: rgba(18, 18, 18, 0.65);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 12px 32px -8px rgba(0,0,0,0.5);
+      border-radius: 40px;
+      padding: 10px 18px;
       width: auto;
-      display: block;
-    }
-    @media (min-width: 640px) {
-      .nav-logo { height: 56px; }
-    }
-
-    .btn-connect {
-      transition: all 0.3s cubic-bezier(.22,1,.36,1);
-      background: transparent;
-      border: 1.5px solid #d0d0d0;
-      color: #111111;
-      padding: 0.75rem 1.5rem;
-      border-radius: 2rem;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.15em;
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      cursor: pointer;
+      justify-content: flex-start;
+      gap: 12px;
+      transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
     }
-    .btn-connect:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-      background: rgba(0,0,0,0.02);
+    .nav-container.expanded {
+      width: 640px;
+      max-width: 90vw;
     }
-    .btn-connect:active { transform: scale(0.97); }
-    .btn-connect svg {
-      width: 20px;
-      height: 20px;
-      stroke: #737373;
-      stroke-width: 3;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
+    .nav-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
       transition: transform 0.3s ease;
     }
-    .btn-connect:hover svg {
-      transform: translate(3px, -3px);
-    }
-
-    .hamburger-icon {
+    .nav-logo-img:hover { transform: scale(1.05); }
+    .nav-items-container {
+      transition: all 500ms ease-in-out;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      gap: 5px;
-      width: 28px;
-      height: 28px;
-      cursor: pointer;
+      flex: 1;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .nav-items-container.collapsed {
+      opacity: 0;
+      transform: translateX(1.5rem) scale(0.96);
+      pointer-events: none;
+      width: 0;
+      margin: 0;
+    }
+    .nav-items-container.expanded {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+      width: auto;
+      margin: 0 8px;
+    }
+    .nav-divider {
+      transition: all 500ms;
+      height: 24px;
+      width: 1px;
+      background: rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+    .nav-divider.collapsed {
+      opacity: 0;
+      transform: scaleY(0);
+      width: 0;
+      margin: 0;
+    }
+    .nav-divider.expanded {
+      opacity: 1;
+      transform: scaleY(1);
+      margin: 0 4px;
+    }
+    .nav-link {
+      transition: color 300ms;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #b0b0b0;
       background: none;
       border: none;
-      padding: 0;
+      cursor: pointer;
+      padding: 6px 10px;
       position: relative;
-      transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+      border-radius: 20px;
+      white-space: nowrap;
     }
-    .hamburger-icon:hover {
-      transform: scale(0.92);
+    .nav-link:hover { color: #ffffff; background: rgba(255,255,255,0.04); }
+    .nav-link.active { color: #ffffff; background: rgba(255,255,255,0.06); }
+    .nav-dot {
+      transition: all 300ms;
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #3b82f6;
+      box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
     }
-    .hamburger-icon span {
-      display: block;
-      height: 2px;
-      width: 100%;
-      background: #111;
-      border-radius: 10px;
-      transition: all 0.35s cubic-bezier(.22,1,.36,1);
-      transform-origin: center center;
-    }
-    .hamburger-icon.active span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-    .hamburger-icon.active span:nth-child(2) {
+    .nav-dot.inactive {
       opacity: 0;
-      transform: scaleX(0);
+      transform: scale(0) translateX(-50%);
     }
-    .hamburger-icon.active span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    .mobile-menu {
-      position: fixed;
-      top: 88px;
-      left: 0;
-      width: 100%;
-      height: calc(100vh - 88px);
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      transform: translateY(-100%);
-      opacity: 0;
-      transition: all 0.5s cubic-bezier(.22, 1, .36, 1);
-      pointer-events: none;
-    }
-    .mobile-menu.open {
-      transform: translateY(0);
+    .nav-dot.active {
       opacity: 1;
-      pointer-events: all;
+      transform: scale(1) translateX(-50%);
     }
-    .mobile-menu a {
-      font-size: 2rem;
-      font-weight: 500;
-      color: #111;
-      text-decoration: none;
-      padding: 0.75rem 0;
-      transition: all 0.3s ease;
-      letter-spacing: -0.02em;
+    .nav-toggle {
+      background: none;
+      border: none;
+      color: #e0e0e0;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 50%;
+      transition: all 200ms;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: 4px;
     }
-    .mobile-menu a:hover {
-      opacity: 0.5;
-      transform: translateX(8px);
+    .nav-toggle:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .nav-toggle:active { transform: scale(0.92); }
+    .icon-wrapper {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .mobile-menu .divider {
-      width: 40px;
-      height: 1px;
-      background: #111;
-      margin: 1rem 0;
-      opacity: 0.2;
+    .icon-wrapper svg {
+      position: absolute;
+      transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .icon-wrapper .menu-icon.expanded {
+      transform: rotate(90deg) scale(0);
+      opacity: 0;
+    }
+    .icon-wrapper .menu-icon.collapsed {
+      transform: rotate(0) scale(1);
+      opacity: 1;
+    }
+    .icon-wrapper .close-icon.expanded {
+      transform: rotate(0) scale(1);
+      opacity: 1;
+    }
+    .icon-wrapper .close-icon.collapsed {
+      transform: rotate(-90deg) scale(0);
+      opacity: 0;
+    }
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: none;
+    }
+    .nav-overlay.show { display: block; }
+
+    @media (max-width: 768px) {
+      .nav-container { top: 12px; left: 12px; padding: 8px 14px; }
+      .nav-container.expanded { width: 85vw; }
+      .nav-logo-img { height: 32px; }
+      .nav-link { font-size: 0.7rem; padding: 4px 8px; }
+      .nav-items-container { gap: 4px; }
+    }
+    @media (max-width: 480px) {
+      .nav-container { top: 8px; left: 8px; padding: 6px 10px; border-radius: 28px; }
+      .nav-container.expanded { width: 92vw; }
+      .nav-logo-img { height: 26px; }
+      .nav-link { font-size: 0.6rem; padding: 3px 6px; }
     }
 
-    @keyframes float {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-      100% { transform: translateY(0px); }
+    /* Remarkable section */
+    .remarkable-section {
+      background-image: url('https://i.postimg.cc/vHbKhRdr/Untitled-design-(56).png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 4rem 0;
     }
-    @keyframes pulseGlow {
-      0% { box-shadow: 0 0 0 0 rgba(0,0,0,0.04); }
-      70% { box-shadow: 0 0 0 16px rgba(0,0,0,0); }
-      100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+    .remarkable-section .container {
+      position: relative;
+      z-index: 2;
     }
-    .micro-float { animation: float 4s ease-in-out infinite; }
-    .micro-pulse { animation: pulseGlow 3s ease-out infinite; }
+    .remarkable-section .form-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(0,0,0,0.2);
+      padding: 0.5rem 0;
+      font-size: 0.875rem;
+      color: #000;
+      transition: border-color 0.3s ease;
+    }
+    .remarkable-section .form-input:focus {
+      outline: none;
+      border-bottom-color: #000;
+    }
+    .remarkable-section .form-input::placeholder {
+      color: rgba(0,0,0,0.5);
+      font-weight: 300;
+    }
+    .remarkable-section .service-tag {
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid rgba(0,0,0,0.15);
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(2px);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 400;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .remarkable-section .service-tag:hover {
+      background: rgba(255,255,255,0.6);
+      border-color: rgba(0,0,0,0.3);
+    }
+    .remarkable-section .btn-submit {
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .remarkable-section .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      background: #1a1a1a;
+    }
+    .remarkable-section .btn-submit i {
+      font-size: 1.2rem;
+    }
+    .remarkable-section .heading-black {
+      color: #000;
+    }
+    .remarkable-section .heading-blue {
+      color: #235be8;
+    }
+    @media (max-width: 640px) {
+      .remarkable-section {
+        padding: 2rem 0;
+        min-height: 90vh;
+      }
+      .remarkable-section .service-tag {
+        font-size: 0.65rem;
+        padding: 0.3rem 1rem;
+      }
+    }
   </style>
 </head>
 <body>
 
-<!-- ===== NAVBAR (fixed) ===== -->
-<header class="navbar-fixed" id="navbar">
-    <nav class="w-full flex justify-between items-center">
-        <div class="flex items-center">
-            <a href="/" class="micro-float">
-                <img src="https://i.postimg.cc/W4pVY18m/sds-website-logo-01.png" alt="SDS Logo" class="nav-logo">
-            </a>
-        </div>
-        <div class="flex items-center space-x-6 md:space-x-8">
-            <button class="btn-connect micro-pulse">
-                <span>LET'S CONNECT</span>
-                <svg viewBox="0 0 24 24">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-            </button>
-            <button class="hamburger-icon" id="hamburgerBtn" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </nav>
-</header>
-
-<!-- Mobile Menu Overlay -->
-<div class="mobile-menu" id="mobileMenu">
-    <a href="#">Work</a>
-    <div class="divider"></div>
-    <a href="#">Services</a>
-    <div class="divider"></div>
-    <a href="#">About</a>
-    <div class="divider"></div>
-    <a href="#">Contact</a>
-    <div class="divider"></div>
-    <a href="#" style="font-size:1.2rem; opacity:0.6;">Studio · Since 2022</a>
+<!-- Collapsible Navigation -->
+<div id="nav-container" class="nav-container">
+    <div class="shrink-0 z-10 flex items-center">
+        <img src="https://i.postimg.cc/d1jFxs76/sds-white-logo-02.png" alt="SDS Logo" class="nav-logo-img" />
+    </div>
+    <div id="nav-items-container" class="nav-items-container collapsed">
+        <nav class="flex items-center gap-1" id="nav-links-wrapper"></nav>
+    </div>
+    <div class="flex items-center shrink-0">
+        <div id="nav-divider" class="nav-divider collapsed"></div>
+        <button id="toggle-btn" class="nav-toggle" aria-label="Open menu">
+            <span class="icon-wrapper">
+                <svg id="menu-icon" class="menu-icon collapsed" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                <svg id="close-icon" class="close-icon collapsed" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </span>
+        </button>
+    </div>
 </div>
+<div id="nav-overlay" class="nav-overlay"></div>
 
-<!-- ============================================================ -->
-<!-- PAGE CONTENT (wrapped in .nav-offset)                        -->
-<!-- ============================================================ -->
-<div class="nav-offset">
+<!-- PAGE CONTENT -->
+<div>
 
-  <!-- ===== HERO ===== -->
+  <!-- HERO – updated with new content -->
   <main class="relative min-h-screen bg-cover bg-center bg-no-repeat flex flex-col hero-zoom bg-hero">
     <div class="absolute inset-0 bg-black/20 z-0"></div>
     <div class="relative z-10 flex-1 flex items-center px-4 sm:px-12 md:px-24 pb-20 pt-4">
       <div class="max-w-7xl mx-auto w-full">
-        <div class="max-w-2xl w-full pt-8 md:pt-12 lg:pt-16">
-          <h1 class="text-6xl md:text-8xl lg:text-[7rem] leading-[1.05] font-light mb-8 text-white drop-shadow-sm">
-            Where <br />
-            Visionary <br />
-            <span class="font-serif italic font-medium">Brands Begin.</span>
+        <div class="max-w-3xl w-full pt-8 md:pt-12 lg:pt-16">
+          <!-- Headline: Referrals. Got You Here. We Take You Further. -->
+          <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[7rem] leading-[1.05] font-light mb-4 text-white drop-shadow-sm">
+            Referrals. <br />
+            Got You Here.<br />
+            <span class="font-serif italic font-medium">We Take You Further.</span>
           </h1>
-          <p class="text-sm md:text-base tracking-[0.2em] uppercase text-gray-200 mb-4 font-semibold drop-shadow-sm">
+          <p class="text-sm md:text-base tracking-[0.2em] uppercase text-gray-200 mb-2 font-semibold drop-shadow-sm">
             Clear. Creative. Communication.
           </p>
-          <p class="text-base md:text-lg text-gray-100 mb-12 max-w-sm drop-shadow-sm leading-relaxed">
-            A creative branding studio for businesses that are ready to grow.
+          <p class="text-base md:text-lg text-gray-100 mb-8 max-w-md drop-shadow-sm leading-relaxed">
+            We start with strategy. Everything we create follows from it.
           </p>
-          <div class="flex flex-col sm:flex-row gap-6">
+          <div class="flex flex-col sm:flex-row gap-4">
             <a class="inline-flex items-center justify-center bg-white text-black px-8 py-4 rounded-full font-medium hover:bg-gray-100 transition-colors duration-300 group" href="#">
-              Book a Free Brand Audit Call
+              Start a Project
               <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
             </a>
             <a class="inline-flex items-center justify-center border border-white/50 text-white px-8 py-4 rounded-full font-medium hover:bg-white/10 hover:border-white transition-all duration-300 group backdrop-blur-sm bg-black/10" href="#">
               See Our Work
-              <svg class="w-5 h-5 ml-2 transform group-hover:translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+              <svg class="w-5 h-5 ml-2 transform group-hover:translate-y-1 transition-transform durat6ion-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
             </a>
           </div>
         </div>
@@ -864,19 +938,19 @@
     </div>
   </main>
 
-  <!-- ===== MARQUEE ===== -->
+  <!-- MARQUEE -->
   <div class="marquee-wrap">
     <div class="marquee-track" id="marqueeTrack"></div>
   </div>
 
-  <!-- ===== VIDEO ===== -->
+  <!-- VIDEO -->
   <div class="video-container" style="height: 100vh;">
     <video id="myVideo" autoplay loop muted playsinline>
       <source src="https://assets.mixkit.co/videos/2385/2385-720.mp4" type="video/mp4" />
     </video>
   </div>
 
-  <!-- ===== HORIZONTAL SCROLL ===== -->
+  <!-- HORIZONTAL SCROLL -->
   <section id="horizontal-section" class="relative w-full overflow-hidden" style="height: 100vh;">
     <div class="horizontal-track absolute top-0 left-0 h-full flex items-stretch" style="width: max-content;">
 
@@ -910,46 +984,36 @@
         </div>
       </div>
 
-      <!-- PROJECT CARDS -->
+      <!-- PROJECT CARDS (replaced with new details) -->
       <div class="cards-wrapper h-full flex items-center pl-6">
-        <div class="project-card bg-[#1a1a2e] snap-center group cursor-pointer">
-          <div class="absolute inset-0 bg-gradient-to-br from-blue-900/30 to-purple-900/30"></div>
-          <div class="absolute inset-0 flex items-center justify-center text-7xl font-bold text-white/5 select-none">QPo</div>
-          <div class="absolute inset-0 card-gradient"></div>
-          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2">
-            <h2 class="text-2xl font-medium tracking-tight">01 — QPo</h2>
-            <p class="text-white/80 text-sm leading-relaxed max-w-xs">IIT Madras-incubated shared mobility startup. SDS built its content strategy, video production, and complete platform presence.</p>
-            <div class="text-white/50 text-[10px] font-medium uppercase tracking-wider mt-1">Content Strategy · Video Production · Platform Branding</div>
+        <div class="project-card bg-[#1a1a2e] snap-center group cursor-pointer" data-project>
+          <img class="project-image" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&crop=center" alt="VEEAURA" />
+          <div class="card-overlay"></div>
+          <div class="card-gradient"></div>
+          <div class="card-content-bottom">
+            <h2>VEEAURA</h2>
+            <p>Brand Strategy · Positioning · Visual Identity<br/>From strategy to growth, we handle it all.</p>
+            <div class="tags">Brand Strategy · Positioning · Visual Identity</div>
           </div>
         </div>
-        <div class="project-card bg-[#1e2a1e] snap-center group cursor-pointer">
-          <div class="absolute inset-0 bg-gradient-to-br from-green-900/30 to-teal-900/30"></div>
-          <div class="absolute inset-0 flex items-center justify-center text-7xl font-bold text-white/5 select-none">Tikitoro</div>
-          <div class="absolute inset-0 card-gradient"></div>
-          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2">
-            <h2 class="text-2xl font-medium tracking-tight">02 — Tikitoro</h2>
-            <p class="text-white/80 text-sm leading-relaxed max-w-xs">A consumer brand featured on Shark Tank India. SDS built a complete brand presence across identity, content, and platform.</p>
-            <div class="text-white/50 text-[10px] font-medium uppercase tracking-wider mt-1">Brand Identity · Platform Branding</div>
+        <div class="project-card bg-[#1e2a1e] snap-center group cursor-pointer" data-project>
+          <img class="project-image" src="https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=800&h=600&fit=crop&crop=center" alt="SARAN BUILDERS" />
+          <div class="card-overlay"></div>
+          <div class="card-gradient"></div>
+          <div class="card-content-bottom">
+            <h2>SARAN BUILDERS</h2>
+            <p>Brand Identity · Digital Experience · Creative Direction<br/>Building recognition through a consistent visual language.</p>
+            <div class="tags">Brand Identity · Digital Experience · Creative Direction</div>
           </div>
         </div>
-        <div class="project-card bg-[#1a1a2e] snap-center group cursor-pointer">
-          <div class="absolute inset-0 bg-gradient-to-br from-slate-700/30 to-blue-900/30"></div>
-          <div class="absolute inset-0 flex items-center justify-center text-7xl font-bold text-white/5 select-none">Welkinrim</div>
-          <div class="absolute inset-0 card-gradient"></div>
-          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2">
-            <h2 class="text-2xl font-medium tracking-tight">03 — Welkinrim Technologies</h2>
-            <p class="text-white/80 text-sm leading-relaxed max-w-xs">An IIT Madras-incubated technology company. SDS created its corporate brand film and visual identity.</p>
-            <div class="text-white/50 text-[10px] font-medium uppercase tracking-wider mt-1">Brand Identity · Corporate Brand Film</div>
-          </div>
-        </div>
-        <div class="project-card bg-[#2e1a0a] snap-center group cursor-pointer">
-          <div class="absolute inset-0 bg-gradient-to-br from-amber-900/30 to-yellow-900/30"></div>
-          <div class="absolute inset-0 flex items-center justify-center text-7xl font-bold text-white/5 select-none">VTT Gold</div>
-          <div class="absolute inset-0 card-gradient"></div>
-          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col gap-2">
-            <h2 class="text-2xl font-medium tracking-tight">04 — VTT Gold</h2>
-            <p class="text-white/80 text-sm leading-relaxed max-w-xs">A jewellery brand supported through branding, content creation, video production, and social media marketing.</p>
-            <div class="text-white/50 text-[10px] font-medium uppercase tracking-wider mt-1">Branding · Content · Video · Social Media</div>
+        <div class="project-card bg-[#1a1a2e] snap-center group cursor-pointer" data-project>
+          <img class="project-image" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&crop=center" alt="COLORCRAFT" />
+          <div class="card-overlay"></div>
+          <div class="card-gradient"></div>
+          <div class="card-content-bottom">
+            <h2>COLORCRAFT</h2>
+            <p>Brand Strategy · Packaging · Visual Identity<br/>Turning a crowded category into a distinctive brand opportunity.</p>
+            <div class="tags">Brand Strategy · Packaging · Visual Identity</div>
           </div>
         </div>
         <div class="w-8 flex-shrink-0"></div>
@@ -957,227 +1021,184 @@
     </div>
   </section>
 
-  <!-- ===== SERVICES — FULL VIEWPORT, NO OVERFLOW ===== -->
+  <!-- SERVICES -->
   <div class="services-root" id="servicesRoot">
     <div class="hero-section">
       <div class="flex flex-wrap items-end justify-between">
         <div>
-          <div class="line1">Our solutions go</div>
-          <div class="line2">beyond services</div>
+          <div class="line1">From strategy to growth,</div>
+          <div class="line2">we handle it all.</div>
         </div>
         <a href="#" class="know-more">Know more</a>
       </div>
       <div class="divider-line"></div>
     </div>
-
     <div class="services-pin-wrap" id="servicesPinWrap"></div>
     <div class="after-services" id="afterServices"></div>
   </div>
 
-  <!-- ============================================================ -->
-  <!-- REDESIGNED BLOG SECTION — TEXT UNDER IMAGE, BLACK TEXT       -->
-  <!-- ============================================================ -->
+  <!-- BLOG -->
   <section class="blog-section">
     <div class="blog-container">
-      <!-- HEADER: two columns -->
       <div class="blog-header">
         <div class="blog-header-left">
-          <h1>
-            Notes from<br/>
-            <span class="italic">the studio</span>
-          </h1>
+          <h1>Thoughts from<br/><span class="italic">the studio floor.</span></h1>
         </div>
         <div class="blog-header-right">
-          <p>
-            A detailed exploration of processes, diverse opinions, and insightful observations on design principles that truly work
-          </p>
+          <p>What we're learning about branding, business, and the gap between them.</p>
         </div>
       </div>
-
-      <!-- CARDS: 4 columns, image on top, text below (black) -->
       <div class="blog-grid">
         <article class="blog-card group" data-card>
-          <div class="card-image-wrap">
-            <img alt="Prompting Is the New Superpower" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcBouc1chIvVv3g7nx1Qtcj56TLm0jVzwJXrq6ssUX4bx13izvcl4nnfV2G9VQ-gH099HWH4XXV-jISLpTigaOBnE9Lqio6v61-pcDkJM_ZnRJRYNEsXrzx3WQCCi7Fk4gtxqDxu8ACvELq7BD7PV4WGklRi_7hDLK7myw14qdn8pOBFpfub_3vHEW6SlGZO3zt4-CCyrDymYZqrUbFGMqbO_6HNMwXfD8S9MkTU5hJjNH_Y4lZptm" />
-            <div class="card-light"></div>
-          </div>
-          <div class="card-content">
-            <span class="tag">Design</span>
-            <h2>Prompting Is the New Superpower, But Are We All...</h2>
-            <p class="meta">1 min read · 31 Dec 2025</p>
-          </div>
+          <div class="card-image-wrap"><img alt="Your Business Has Grown. Has Your Brand?" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcBouc1chIvVv3g7nx1Qtcj56TLm0jVzwJXrq6ssUX4bx13izvcl4nnfV2G9VQ-gH099HWH4XXV-jISLpTigaOBnE9Lqio6v61-pcDkJM_ZnRJRYNEsXrzx3WQCCi7Fk4gtxqDxu8ACvELq7BD7PV4WGklRi_7hDLK7myw14qdn8pOBFpfub_3vHEW6SlGZO3zt4-CCyrDymYZqrUbFGMqbO_6HNMwXfD8S9MkTU5hJjNH_Y4lZptm" /><div class="card-light"></div></div>
+          <div class="card-content"><span class="tag">Design</span><h2>Your Business Has Grown. Has Your Brand?</h2><p class="meta">1 min read · 31 Dec 2025</p></div>
         </article>
-
         <article class="blog-card group" data-card>
-          <div class="card-image-wrap">
-            <img alt="How Your Brain Solves Problems" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8N7zXqTwxwUZKvBuW-CbmBwPpbJjs5FLmfdsNGM-tyxE8H3BthQemN-dVz7k7tf-xA2m6FxUNgROM2Hc8aVGMYwrtxDkuAtN5S8FzxGHbuoSf1m8QxwpVW210B5thvi0sVfNbraED6Mrlg3kid4FhUbzN80s0k2Py7v9dGgPrKpCnK5Na7PLacOzsS5TdZN7XuykphiXqINxkXu-KM2r576AU81b7rQdci9Wjg5ulV9eh_spGGe6f" />
-            <div class="card-light"></div>
-          </div>
-          <div class="card-content">
-            <span class="tag">AI</span>
-            <h2>How Your Brain Solves Problems and Invents Cool...</h2>
-            <p class="meta">1 min read · 31 Dec 2025</p>
-          </div>
+          <div class="card-image-wrap"><img alt="Why do good companies still look small on the internet?" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8N7zXqTwxwUZKvBuW-CbmBwPpbJjs5FLmfdsNGM-tyxE8H3BthQemN-dVz7k7tf-xA2m6FxUNgROM2Hc8aVGMYwrtxDkuAtN5S8FzxGHbuoSf1m8QxwpVW210B5thvi0sVfNbraED6Mrlg3kid4FhUbzN80s0k2Py7v9dGgPrKpCnK5Na7PLacOzsS5TdZN7XuykphiXqINxkXu-KM2r576AU81b7rQdci9Wjg5ulV9eh_spGGe6f" /><div class="card-light"></div></div>
+          <div class="card-content"><span class="tag">Strategy</span><h2>Why do good companies still look small on the internet?</h2><p class="meta">1 min read · 31 Dec 2025</p></div>
         </article>
-
         <article class="blog-card group" data-card>
-          <div class="card-image-wrap">
-            <img alt="The Shift from Human-Centered Design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWrkQ8lItyjIQlrYrNDJbB1EADxLb8uSXapWwsqMurFB930sJ4QLRnbqP5ON-5KLyO1rbCSBG9D3pJ5Ai5HXzh1wYJQMEAoVZKWelt73fPJU44mvOYzT5v55zBsaRgtrz8Z-pUJDJSnrm3q5pwFNh2LP1LivAhqKfyyb_xLtI0dyTdO-0TS419kuhQ_vWn-47USWtZ-IqO-B4jKQmwxrsvK7ztRaMnd7I7gQzwxv3HhI0GwAYz_6D3" />
-            <div class="card-light"></div>
-          </div>
-          <div class="card-content">
-            <span class="tag">Tech</span>
-            <h2>The Shift from Human-Centered Design to Humanity...</h2>
-            <p class="meta">1 min read · 31 Dec 2025</p>
-          </div>
+          <div class="card-image-wrap"><img alt="The Real Cost of an Inconsistent Brand?" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWrkQ8lItyjIQlrYrNDJbB1EADxLb8uSXapWwsqMurFB930sJ4QLRnbqP5ON-5KLyO1rbCSBG9D3pJ5Ai5HXzh1wYJQMEAoVZKWelt73fPJU44mvOYzT5v55zBsaRgtrz8Z-pUJDJSnrm3q5pwFNh2LP1LivAhqKfyyb_xLtI0dyTdO-0TS419kuhQ_vWn-47USWtZ-IqO-B4jKQmwxrsvK7ztRaMnd7I7gQzwxv3HhI0GwAYz_6D3" /><div class="card-light"></div></div>
+          <div class="card-content"><span class="tag">Branding</span><h2>The Real Cost of an Inconsistent Brand?</h2><p class="meta">1 min read · 31 Dec 2025</p></div>
         </article>
-
         <article class="blog-card group" data-card>
-          <div class="card-image-wrap">
-            <img alt="Virtual Reality even while you sleep" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLhOHAdIS_fE_oTDYAOey6KJVM2OqabSnB_7D_wx4zXFQWLpI4N6u8AIwcSliKOGkzLuZp-hIxI435dDcReLUZYYFio38h35CBCGmhU1DNhKtE9BxrnLAIWxOvYjndx4h9MZy9UOKAPW0baQ0f1E6I2SV5YOV7pSfnBf1X_6Yxeb-DYpBFFebHS1FS4zw76wxA1Yn1NZYeNdJgWpkAV0SvTrn7RaIvwif583AoyHNvH8KHxJPC70Di" />
-            <div class="card-light"></div>
-          </div>
-          <div class="card-content">
-            <span class="tag">Design</span>
-            <h2>Get access to Virtual Reality even while you sleep</h2>
-            <p class="meta">1 min read · 31 Dec 2025</p>
-          </div>
+          <div class="card-image-wrap"><img alt="Why Do Technical Companies Struggle to Explain What They Do?" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLhOHAdIS_fE_oTDYAOey6KJVM2OqabSnB_7D_wx4zXFQWLpI4N6u8AIwcSliKOGkzLuZp-hIxI435dDcReLUZYYFio38h35CBCGmhU1DNhKtE9BxrnLAIWxOvYjndx4h9MZy9UOKAPW0baQ0f1E6I2SV5YOV7pSfnBf1X_6Yxeb-DYpBFFebHS1FS4zw76wxA1Yn1NZYeNdJgWpkAV0SvTrn7RaIvwif583AoyHNvH8KHxJPC70Di" /><div class="card-light"></div></div>
+          <div class="card-content"><span class="tag">Strategy</span><h2>Why Do Technical Companies Struggle to Explain What They Do?</h2><p class="meta">1 min read · 31 Dec 2025</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ===== CONTACT ===== -->
-  <div class="bg-[#f1f2f2] text-[#1a1a1a]">
-    <main class="flex flex-col lg:flex-row relative z-10 w-full max-w-[1600px] mx-auto">
-      <section class="w-full lg:w-5/12 p-8 md:p-16 lg:p-20 relative flex flex-col justify-start pt-16 lg:pt-32 min-h-[50vh] lg:min-h-0">
-        <div class="relative z-10">
-          <div class="mb-16 inline-block">
-            <span class="text-sm font-medium tracking-wide uppercase text-black block mb-2">CONTACT</span>
-            <div class="flex items-center w-16">
+  <!-- REMARKABLE SECTION -->
+  <section class="remarkable-section" id="remarkableSection">
+    <div class="container mx-auto px-6 md:px-12 lg:px-20 w-full">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-5">
+          <div class="mb-6">
+            <span class="text-sm font-medium tracking-widest uppercase text-black/60 block">CONTACT</span>
+            <div class="flex items-center w-16 mt-1">
               <div class="h-[2px] bg-black flex-grow"></div>
-              <div class="w-1.5 h-1.5 rounded-full bg-brand-blue ml-[-1px]"></div>
+              <div class="w-1.5 h-1.5 rounded-full bg-[#235be8] ml-[-1px]"></div>
             </div>
           </div>
-          <h1 class="text-[3.5rem] md:text-[5rem] lg:text-[5.5rem] leading-[1.05] font-medium tracking-tight text-black">
-            Let's Build<br>
-            Something<br>
-            <span class="text-brand-blue font-semibold">remarkable.</span>
-          </h1>
+          <h2 class="text-4xl md:text-5xl lg:text-6xl font-light leading-[1.1] tracking-tight">
+            <span class="heading-black">Let's Give Your Business</span><br />
+            <span class="heading-blue font-semibold">the brand it deserves.</span>
+          </h2>
+          <p class="text-black/70 text-base md:text-lg mt-6 max-w-sm leading-relaxed">
+            We're ready to bring your vision to life. Tell us what you need, and let's create something extraordinary together.
+          </p>
         </div>
-      </section>
 
-      <section class="w-full lg:w-7/12 p-8 md:p-16 lg:p-24 lg:pl-12 flex flex-col justify-start pt-8 lg:pt-32 relative z-10">
-        <div class="max-w-[700px] w-full">
-          <h2 class="text-xl md:text-2xl font-medium text-black mb-8">WHAT DO YOU NEED?</h2>
-          <div class="flex flex-wrap gap-3 md:gap-4 mb-16">
-            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Brand Identity</button>
-            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Brand Story</button>
-            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Brand Strategy</button>
-            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Graphic Design</button>
-            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Video Production</button>
-            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Video Editing</button>
-            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Content Strategy</button>
-            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Growth Marketing</button>
-            <button class="px-6 py-2.5 rounded-full border border-gray-400 text-sm text-gray-800 hover:border-black hover:bg-black hover:text-white transition-all duration-300">Something Else</button>
+        <div class="lg:col-span-7">
+          <div class="max-w-2xl">
+            <p class="text-sm font-medium tracking-wide text-black/80 mb-6">WHAT DO YOU NEED?</p>
+
+            <div class="flex flex-wrap gap-2 md:gap-3 mb-10">
+              <span class="service-tag">Brand Identity</span>
+              <span class="service-tag">Brand Story</span>
+              <span class="service-tag">Brand Strategy</span>
+              <span class="service-tag">Graphic Design</span>
+              <span class="service-tag">Video Production</span>
+              <span class="service-tag">Video Editing</span>
+              <span class="service-tag">Content Strategy</span>
+              <span class="service-tag">Growth Marketing</span>
+              <span class="service-tag">Something Else</span>
+            </div>
+
+            <form class="flex flex-col gap-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <input type="text" placeholder="Your Name" class="form-input" />
+                <input type="text" placeholder="Company / Brand" class="form-input" />
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <input type="email" placeholder="Email Address" class="form-input" />
+                <input type="tel" placeholder="Phone Number" class="form-input" />
+              </div>
+              <div>
+                <input type="text" placeholder="Tell Us About Your Project" class="form-input pb-3" />
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-4">
+                <button type="button" class="btn-submit">
+                  START A CONVERSATION
+                  <i class="ph ph-arrow-right"></i>
+                </button>
+                <span class="text-black/50 text-sm italic">we usually reply within 24 hours.</span>
+              </div>
+            </form>
           </div>
-
-          <form class="flex flex-col gap-10">
-            <div class="flex flex-col md:flex-row gap-8 md:gap-10">
-              <div class="w-full">
-                <input type="text" id="name" placeholder="Your Name" class="form-input">
-              </div>
-              <div class="w-full">
-                <input type="text" id="company" placeholder="Company / Brand" class="form-input">
-              </div>
-            </div>
-            <div class="flex flex-col md:flex-row gap-8 md:gap-10">
-              <div class="w-full">
-                <input type="email" id="email" placeholder="Email Address" class="form-input">
-              </div>
-              <div class="w-full">
-                <input type="tel" id="phone" placeholder="Phone Number" class="form-input">
-              </div>
-            </div>
-            <div class="w-full mt-4">
-              <input type="text" id="project" placeholder="Tell Us About Your Project" class="form-input pb-4">
-            </div>
-            <div class="mt-8 flex flex-col gap-4">
-              <button type="button" class="w-full flex items-center justify-between border border-black rounded-full px-2 py-2 hover:bg-gray-100 transition-colors group">
-                <span class="pl-8 text-sm font-semibold tracking-widest uppercase text-black flex-grow text-center group-hover:translate-x-2 transition-transform">START A CONVERSATION</span>
-                <div class="w-10 h-10 rounded-full border border-black flex items-center justify-center flex-shrink-0 group-hover:bg-black transition-colors">
-                  <i class="ph ph-arrow-right text-lg text-black group-hover:text-white transition-colors"></i>
-                </div>
-              </button>
-              <div class="flex items-center gap-2 mt-2 px-4">
-                <div class="w-4 h-4 rounded-full border border-gray-500 bg-transparent flex-shrink-0"></div>
-                <span class="text-sm text-gray-600 italic">we usually reply within 24 hours.</span>
-              </div>
-            </div>
-          </form>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </div>
+  </section>
 
-</div> <!-- /nav-offset -->
+</div>
 
 <!-- ============================================================ -->
-<!-- JAVASCRIPT – GSAP, ScrollTrigger, Marquee, Services, etc.   -->
+<!-- JAVASCRIPT – GSAP, ScrollTrigger, Marquee, Services, Card Anim, Nav -->
 <!-- ============================================================ -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
 <script>
   (function() {
-    // ---------- HAMBURGER TOGGLE ----------
-    const hamburger = document.getElementById('hamburgerBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
+    // COLLAPSIBLE NAVIGATION
+    const navContainer = document.getElementById('nav-container');
+    const navItemsContainer = document.getElementById('nav-items-container');
+    const navLinksWrapper = document.getElementById('nav-links-wrapper');
+    const navDivider = document.getElementById('nav-divider');
+    const toggleBtn = document.getElementById('toggle-btn');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+    const overlay = document.getElementById('nav-overlay');
 
-    if (hamburger && mobileMenu) {
-      hamburger.addEventListener('click', function(e) {
-        e.stopPropagation();
-        this.classList.toggle('active');
-        mobileMenu.classList.toggle('open');
-        document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
-      });
+    let isExpanded = false;
+    let activeItem = 'Projects';
+    const navItems = ['Projects', 'Services', 'About', 'Blog', 'Contact'];
 
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          hamburger.classList.remove('active');
-          mobileMenu.classList.remove('open');
-          document.body.style.overflow = '';
-        });
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
-          hamburger.classList.remove('active');
-          mobileMenu.classList.remove('open');
-          document.body.style.overflow = '';
-        }
+    function renderNavLinks() {
+      navLinksWrapper.innerHTML = '';
+      navItems.forEach(item => {
+        const isActive = activeItem === item;
+        const link = document.createElement('button');
+        link.className = `nav-link ${isActive ? 'active' : ''}`;
+        link.textContent = item;
+        link.onclick = () => setActiveItem(item);
+        const dot = document.createElement('span');
+        dot.className = `nav-dot ${isActive ? 'active' : 'inactive'}`;
+        link.appendChild(dot);
+        navLinksWrapper.appendChild(link);
       });
     }
 
-    // ---------- NAVBAR SCROLL EFFECT ----------
-    const navbar = document.getElementById('navbar');
-    let ticking = false;
+    window.setActiveItem = function(item) {
+      activeItem = item;
+      renderNavLinks();
+      if (isExpanded) toggleNav();
+    };
 
-    window.addEventListener('scroll', function() {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          if (window.scrollY > 40) {
-            navbar.classList.add('scrolled');
-          } else {
-            navbar.classList.remove('scrolled');
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
+    function toggleNav() {
+      isExpanded = !isExpanded;
+      navContainer.classList.toggle('expanded', isExpanded);
+      navItemsContainer.classList.toggle('expanded', isExpanded);
+      navItemsContainer.classList.toggle('collapsed', !isExpanded);
+      navDivider.classList.toggle('expanded', isExpanded);
+      navDivider.classList.toggle('collapsed', !isExpanded);
+      menuIcon.classList.toggle('expanded', isExpanded);
+      menuIcon.classList.toggle('collapsed', !isExpanded);
+      closeIcon.classList.toggle('expanded', isExpanded);
+      closeIcon.classList.toggle('collapsed', !isExpanded);
+      overlay.classList.toggle('show', isExpanded);
+      toggleBtn.setAttribute('aria-label', isExpanded ? 'Close menu' : 'Open menu');
+    }
 
-    // ----- marquee -----
+    toggleBtn.addEventListener('click', toggleNav);
+    overlay.addEventListener('click', () => { if (isExpanded) toggleNav(); });
+
+    renderNavLinks();
+
+    // MARQUEE
     (function() {
       const exactText = "SINCE 2017 • 100+ BRANDS • AFAQS FOXGLOVE WINNER • PUNE + GURUGRAM • SINCE 2017 • 100+ BRANDS • AFAQS FOXGLOVE WINNER • AS SEEN ON SHARK TANK INDIA";
       const track = document.getElementById('marqueeTrack');
@@ -1191,7 +1212,7 @@
       }
     })();
 
-    // ----- horizontal scroll -----
+    // HORIZONTAL SCROLL
     gsap.registerPlugin(ScrollTrigger);
     document.addEventListener('DOMContentLoaded', () => {
       const section = document.querySelector('#horizontal-section');
@@ -1213,18 +1234,18 @@
       window.addEventListener('resize', () => ScrollTrigger.refresh());
     });
 
-    // ----- SERVICES discrete scroll — full viewport, no overflow -----
+    // SERVICES discrete scroll
     (function() {
       const services = [
-        { number: "01", title: "Brand Identity", description: "Builds the complete visual identity: logo, stationery, rebranding, brand refresh.", problem: '"My business looks inconsistent and unprofessional."', included: ["Logo suite", "Colour palette", "Typography system", "Stationery", "Brand style guide"], visual: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=400&fit=crop&crop=center" },
-        { number: "02", title: "Brand Story", description: "Naming, positioning, narrative architecture — the words your brand lives by.", problem: '"Nobody understands what I do or why it matters."', included: ["Brand name", "Positioning statement", "Tagline", "Narrative document"], visual: "https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=400&h=400&fit=crop&crop=center" },
-        { number: "03", title: "Brand Strategy", description: "Complete roadmap, content pillars, platform plan — the blueprint for growth.", problem: '"I post content randomly with no plan."', included: ["Content pillars", "Hook strategy", "Platform calendar", "90-day roadmap"], visual: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=400&fit=crop&crop=center" },
-        { number: "04", title: "Graphic Design", description: "All brand marketing materials, social assets, and presentations.", problem: '"My marketing materials don\'t look premium."', included: ["Social templates", "Pitch decks", "Brochures", "Banners", "Ads"], visual: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=400&fit=crop&crop=center" },
-        { number: "05", title: "Video Production", description: "Brand films, shoots, product videos, and corporate profiles.", problem: '"I have no high-quality visual content representing my business."', included: ["Pre-production", "Shoot", "Post-production", "Final delivery"], visual: "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=400&h=400&fit=crop&crop=center" },
-        { number: "06", title: "Video Editing", description: "AI-assisted editing, motion graphics, and narrative edits.", problem: '"My raw footage looks unpolished."', included: ["Motion graphics", "Colour grading", "Captions", "Music", "Narrative structure"], visual: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop&crop=center" },
-        { number: "07", title: "Content Strategy", description: "Full content ecosystem across all platforms.", problem: '"I don\'t know what to post or when."', included: ["Content plan", "Scripts", "Monthly calendar", "Platform-specific copy"], visual: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&h=400&fit=crop&crop=center" },
-        { number: "08", title: "Platform Branding", description: "Social media management and maintenance.", problem: '"I don\'t have time to manage my social media consistently."', included: ["Profile setup", "Bio optimisation", "Posting", "Engagement", "Monthly report"], visual: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=400&fit=crop&crop=center" },
-        { number: "09", title: "Growth Marketing", description: "Paid campaigns, digital marketing, and lead funnels.", problem: '"I\'m not generating enough leads or revenue online."', included: ["Ad campaign setup", "Targeting", "Creatives", "Lead funnel", "Performance tracking"], visual: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=400&fit=crop&crop=center" }
+        { number: "01", title: "Brand Strategy", description: "Find your place.", problem: '"We don\'t know how we\'re different."', included: ["Brand Positioning", "Market Research", "Audience Definition", "Competitive Analysis", "Brand Architecture"], visual: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=400&fit=crop&crop=center" },
+        { number: "02", title: "Brand Story", description: "Give people a reason to care.", problem: '"Nobody understands what we actually do."', included: ["Brand Name", "Positioning Statement", "Tagline", "Narrative Document"], visual: "https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?w=400&h=400&fit=crop&crop=center" },
+        { number: "03", title: "Brand Identity", description: "Make it recognisable.", problem: '"Our brand looks different everywhere."', included: ["Logo Design", "Visual Identity", "Typography", "Colour Systems", "Brand Guidelines"], visual: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=400&fit=crop&crop=center" },
+        { number: "04", title: "Graphic Design", description: "Make every touchpoint feel intentional.", problem: '"Our presentation doesn\'t match our capability."', included: ["Brand Collateral", "Presentation Design", "Print Design", "Packaging", "Marketing Materials"], visual: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=400&fit=crop&crop=center" },
+        { number: "05", title: "Content Strategy", description: "Know what to say before you start posting.", problem: '"We\'re posting, but it feels random, not planned."', included: ["Content Pillars", "Content Calendar", "Messaging Framework", "Channel Strategy"], visual: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&h=400&fit=crop&crop=center" },
+        { number: "06", title: "Video Production", description: "Show the work. Tell the story.", problem: '"We have no real footage of our own work."', included: ["Corporate Films", "Brand Films", "Interviews", "Event Coverage", "Social Video"], visual: "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=400&h=400&fit=crop&crop=center" },
+        { number: "07", title: "Video Editing", description: "Turn footage into communication.", problem: '"Our videos don\'t look as polished as our competitors\'."', included: ["Post-Production", "Motion Graphics", "Reels", "Sound Design", "Colour Grading"], visual: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop&crop=center" },
+        { number: "08", title: "Platform Building", description: "Turn your social presence into a brand people recognise.", problem: '"We\'re active online, but our presence doesn\'t feel like a brand."', included: ["Social Media Management (SMM)", "Content Planning", "Platform Handling", "Publishing & Scheduling", "Community Management"], visual: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=400&fit=crop&crop=center" },
+        { number: "09", title: "Growth Marketing", description: "Turn attention into action.", problem: '"We\'re doing all this, but it isn\'t leading to results."', included: ["Social Media Marketing", "Performance Marketing", "SEO", "Lead Generation", "Google Ads", "Meta Ads"], visual: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=400&fit=crop&crop=center" }
       ];
 
       const pinWrap = document.getElementById('servicesPinWrap');
@@ -1274,16 +1295,10 @@
         const to = targetIndex;
         const outPanel = panels[from];
         const inPanel = panels[to];
-
         const outY = direction === 1 ? -40 : 40;
         const inY = direction === 1 ? 40 : -40;
 
-        gsap.set(inPanel, {
-          opacity: 0,
-          y: inY * 0.2,
-          scale: 0.97,
-          zIndex: total - to
-        });
+        gsap.set(inPanel, { opacity: 0, y: inY * 0.2, scale: 0.97, zIndex: total - to });
 
         const tl = gsap.timeline({
           onComplete: () => {
@@ -1307,35 +1322,27 @@
           }
         });
 
-        tl.to(outPanel, {
-          opacity: 0,
-          y: outY,
-          scale: 0.94,
-          duration: 0.6,
-          ease: "power2.inOut"
-        })
-        .to(inPanel, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.6,
-          ease: "power2.inOut"
-        }, 0.05);
+        tl.to(outPanel, { opacity: 0, y: outY, scale: 0.94, duration: 0.6, ease: "power2.inOut" })
+          .to(inPanel, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power2.inOut" }, 0.05);
       }
 
       function handleWheel(e) {
-        if (isAnimating || isFrozen) { 
-          e.preventDefault(); 
-          return; 
+        if (isAnimating || isFrozen) {
+          e.preventDefault();
+          return;
         }
+
         const delta = e.deltaY;
         wheelAccumulator += delta;
-        if (Math.abs(wheelAccumulator) < THRESHOLD) { 
-          e.preventDefault(); 
-          return; 
+
+        if (Math.abs(wheelAccumulator) < THRESHOLD) {
+          e.preventDefault();
+          return;
         }
+
         const dir = wheelAccumulator > 0 ? 1 : -1;
         const target = currentIndex + dir;
+
         if (target < 0 || target >= total) {
           if ((target < 0 && currentIndex === 0) || (target >= total && currentIndex === total - 1)) {
             wheelAccumulator = 0;
@@ -1345,30 +1352,36 @@
           e.preventDefault();
           return;
         }
+
         e.preventDefault();
         goToService(target, dir);
       }
 
-      const pinWrapElement = document.getElementById('servicesPinWrap');
-      pinWrapElement.addEventListener('wheel', handleWheel, { passive: false });
+      const servicesRoot = document.getElementById('servicesRoot');
+      servicesRoot.addEventListener('wheel', handleWheel, { passive: false });
 
       let touchStartY = 0;
       let touchMoved = false;
-      pinWrapElement.addEventListener('touchstart', (e) => {
+
+      function handleTouchStart(e) {
         touchStartY = e.touches[0].clientY;
         touchMoved = false;
-      }, { passive: true });
-      pinWrapElement.addEventListener('touchmove', (e) => {
-        if (isAnimating || isFrozen) { 
-          e.preventDefault(); 
-          return; 
+      }
+
+      function handleTouchMove(e) {
+        if (isAnimating || isFrozen) {
+          e.preventDefault();
+          return;
         }
+
         const touchY = e.touches[0].clientY;
         const deltaY = touchStartY - touchY;
+
         if (Math.abs(deltaY) > 30 && !touchMoved) {
           touchMoved = true;
           const dir = deltaY > 0 ? 1 : -1;
           const target = currentIndex + dir;
+
           if (target >= 0 && target < total) {
             e.preventDefault();
             goToService(target, dir);
@@ -1377,13 +1390,16 @@
             touchStartY = touchY;
           }
         }
-      }, { passive: false });
+      }
+
+      servicesRoot.addEventListener('touchstart', handleTouchStart, { passive: true });
+      servicesRoot.addEventListener('touchmove', handleTouchMove, { passive: false });
 
       window.addEventListener('load', () => ScrollTrigger.refresh());
       window.addEventListener('resize', () => ScrollTrigger.refresh());
     })();
 
-    // ----- Blog card light effect -----
+    // Blog card light effect
     (function() {
       const cards = document.querySelectorAll('[data-card]');
       cards.forEach(card => {
@@ -1410,6 +1426,190 @@
         });
       }
     })();
+
+    // Project card hover
+    (function() {
+      const projectCards = document.querySelectorAll('.project-card');
+      let currentlyHovered = null;
+
+      function resetAllCards(exceptCard) {
+        projectCards.forEach(card => {
+          if (card === exceptCard) return;
+          gsap.to(card, {
+            opacity: 1,
+            filter: 'brightness(1) saturate(1)',
+            duration: 0.45,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+          gsap.to(card, {
+            zIndex: 1,
+            duration: 0.45,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+          gsap.to(card, {
+            y: 0,
+            scale: 1,
+            boxShadow: '0 20px 40px -12px rgba(0,0,0,0.6)',
+            duration: 0.45,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+          const img = card.querySelector('.project-image');
+          if (img) {
+            gsap.to(img, {
+              scale: 1.3,
+              duration: 0.45,
+              ease: 'power3.out',
+              overwrite: 'auto'
+            });
+          }
+        });
+      }
+
+      projectCards.forEach(card => {
+        const img = card.querySelector('.project-image');
+
+        card.addEventListener('mouseenter', function(e) {
+          if (currentlyHovered && currentlyHovered !== this) {
+            const prev = currentlyHovered;
+            gsap.to(prev, {
+              y: 0,
+              scale: 1,
+              boxShadow: '0 20px 40px -12px rgba(0,0,0,0.6)',
+              zIndex: 1,
+              opacity: 1,
+              filter: 'brightness(1) saturate(1)',
+              duration: 0.45,
+              ease: 'power3.out',
+              overwrite: 'auto'
+            });
+            const prevImg = prev.querySelector('.project-image');
+            if (prevImg) {
+              gsap.to(prevImg, {
+                scale: 1.3,
+                duration: 0.45,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+            }
+          }
+
+          projectCards.forEach(other => {
+            if (other !== this) {
+              gsap.to(other, {
+                opacity: 0.72,
+                filter: 'brightness(0.75) saturate(0.85)',
+                duration: 0.45,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+              gsap.to(other, {
+                zIndex: 1,
+                duration: 0.45,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+            }
+          });
+
+          gsap.to(this, {
+            y: -12,
+            scale: 1.035,
+            boxShadow: '0 24px 55px rgba(0,0,0,0.55)',
+            zIndex: 20,
+            opacity: 1,
+            filter: 'brightness(1) saturate(1)',
+            duration: 0.45,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+
+          if (img) {
+            gsap.to(img, {
+              scale: 1.35,
+              duration: 0.6,
+              ease: 'power3.out',
+              overwrite: 'auto'
+            });
+          }
+
+          currentlyHovered = this;
+        });
+
+        card.addEventListener('mouseleave', function(e) {
+          if (currentlyHovered !== this) return;
+
+          gsap.to(this, {
+            y: 0,
+            scale: 1,
+            boxShadow: '0 20px 40px -12px rgba(0,0,0,0.6)',
+            zIndex: 1,
+            opacity: 1,
+            filter: 'brightness(1) saturate(1)',
+            duration: 0.45,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+
+          if (img) {
+            gsap.to(img, {
+              scale: 1.3,
+              duration: 0.45,
+              ease: 'power3.out',
+              overwrite: 'auto'
+            });
+          }
+
+          projectCards.forEach(other => {
+            if (other !== this) {
+              gsap.to(other, {
+                opacity: 1,
+                filter: 'brightness(1) saturate(1)',
+                duration: 0.45,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+              gsap.to(other, {
+                y: 0,
+                scale: 1,
+                boxShadow: '0 20px 40px -12px rgba(0,0,0,0.6)',
+                zIndex: 1,
+                duration: 0.45,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+              const otherImg = other.querySelector('.project-image');
+              if (otherImg) {
+                gsap.to(otherImg, {
+                  scale: 1.3,
+                  duration: 0.45,
+                  ease: 'power3.out',
+                  overwrite: 'auto'
+                });
+              }
+            }
+          });
+
+          currentlyHovered = null;
+        });
+      });
+
+      const horizontalSection = document.getElementById('horizontal-section');
+      if (horizontalSection) {
+        horizontalSection.addEventListener('mouseleave', function() {
+          if (currentlyHovered) {
+            const event = new MouseEvent('mouseleave', {
+              bubbles: true,
+              cancelable: true,
+            });
+            currentlyHovered.dispatchEvent(event);
+          }
+        });
+      }
+    })();
+
   })();
 </script>
 
